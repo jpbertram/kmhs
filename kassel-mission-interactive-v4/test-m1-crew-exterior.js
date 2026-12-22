@@ -23,4 +23,16 @@ for(const pose of [[0,0,0],[12,-5,28]]){
  assert(!hidden(0,0,-4));
 }
 view.dispose();assert.equal(mesh.material,shared);
+// Battle damage swaps in the ship's own skin material while a crew view is open.
+{
+ const again=attach(THREE,plane),damaged=mesh.material.clone();
+ mesh.material=damaged;
+ plane.position.set(400,-60,90);plane.rotation.set(-.3,2,.5);again.update();
+ const clips=damaged.clippingPlanes,at=(x,y,z)=>plane.localToWorld(new THREE.Vector3(x,y,z));
+ assert(clips.every(c=>c.distanceToPoint(at(0,0,0))<0),'damaged fuselage must stay out of the cabin');
+ assert(clips.some(c=>c.distanceToPoint(at(0,0,4))>=0));
+ again.dispose();
+ assert.equal(mesh.material,damaged,'leaving the seat must keep the damage');
+ assert(!damaged.clippingPlanes||!damaged.clippingPlanes.length);
+}
 console.log('PASS crew exterior: fuselage mask follows aircraft pose, retains both wings, and restores shared materials');

@@ -86,6 +86,23 @@
   if(frac>=1){el.style.display='none';return;}
   el.style.display='block';el.textContent='Loading the rest of the aircraft… '+Math.round(frac*100)+'%';
  }
+ /* The outer skin in b24-exterior.glb is a closed shell with no window
+    openings. Drawn two-sided it sat across the nose turret and the
+    navigator's and radio operator's windows like a lid. For the crew behind those windows draw
+    only its outer face; their framed and glazed sections supply the walls.
+    The pilots and top gunner look out over it, so they keep it whole (it also
+    closes the joint behind the instrument panel). */
+ var WHOLE_SKIN={pilot:1,copilot:1,ttop:1},skins=[];
+ function openSkin(T,group,station){
+  var side=WHOLE_SKIN[station]?T.DoubleSide:T.FrontSide;
+  group.traverse(function(o){
+   /* the aft skin panel is wound inside out, so it is left out altogether
+      for the radio operator, whose window it covers */
+   if(o.isMesh&&o.name==='b24_extaft')o.visible=station!=='radio';
+   if(o.isMesh)[].concat(o.material).forEach(function(m){if(m.name==='b24_ext'&&m.side!==side){m.side=side;m.needsUpdate=true;}});
+  });
+ }
+ function useSkin(T,station,cabin){skins.concat(cabin||[]).forEach(function(g){openSkin(T,g,station);});}
  function loader(T){
   var l=new T.GLTFLoader();
   if(global.MeshoptDecoder&&l.setMeshoptDecoder)l.setMeshoptDecoder(global.MeshoptDecoder);
@@ -99,6 +116,7 @@
     progress[part]=1;
     var holder=new T.Group();holder.name='B24-'+part;
     holder.add(gltf.scene);
+    if(part==='exterior')skins.push(gltf.scene);
     /* flight deck: lift the yokes, pedals and throttles into moving parts (cockpit-live.js) */
     if(part==='flightdeck'&&global.KasselCockpitLive){try{global.KasselCockpitLive.prepare(T,gltf.scene);}catch(e){if(typeof console!=='undefined')console.warn('KM: cockpit controls not separated',e);}}
     holder.rotation.y=-Math.PI/2;
@@ -116,6 +134,7 @@
   parts:function(station){return STATIONS[station]?STATIONS[station].parts.map(function(p){return DIR+PARTS[p];}):[];},
   covers:function(station){return !!STATIONS[station]&&!failed[STATIONS[station].home];},
   available:function(T){return !!(T&&T.GLTFLoader);},
+  openSkin:openSkin,useSkin:useSkin,
   metresPerModelUnit:M_PER_UNIT,stations:STATIONS,floorMetres:FLOOR_M,toUnits:toUnits,dirUnits:dirUnits,sections:PARTS,
   seats:function(){var out={};Object.keys(STATIONS).forEach(function(k){out[k]={pos:toUnits(STATIONS[k].eye),look:dirUnits(STATIONS[k].look)};});return out;},
   /* begin downloading the sections in the background (lowest priority first

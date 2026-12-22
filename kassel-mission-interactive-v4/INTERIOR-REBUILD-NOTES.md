@@ -31,3 +31,17 @@ Syntax checks and existing timing/roster regression suite pass. Live browser: al
 - Radio operator moved to the right side behind the co-pilot, facing the right wall, per the B-24D to J-175 layout (Project Warbird restoration notes); the old station had him on the left.
 - Nose keeps the B-24H/J Emerson turret; the bombardier works below and behind it through the flat sighting window with the Norden on its stand.
 - Validation: `node verify-crew-compartments.js` parses every model with the bundled r128 loader and checks eye points, clearances and the 1.651 m waist standing eye. Offline Cycles renders were checked for each station. NOT yet checked in a real browser or headset; dimensions and panel detail remain estimates.
+
+# What the crews could see out — December 22, 2026
+
+- `crew-sky.js`: crew views now show the documented undercast below the formation, and ground relief at true proportion. Overview, chase and map views keep their terrain shape and show no deck.
+- The outer skin in `b24-exterior.glb` has no window openings. It covered the nose turret's lower half, the navigator's windows and the radio operator's window. It is now one-sided for the forward crew and its aft panel is left out for the radio operator, who sees the No. 3 nacelle and wing. The model files are unchanged; cutting proper openings in the skin is still the right long-term fix.
+- Cracked glazing is placed on the windscreen and turret panes. It used to hang in the air in front of the instrument panel.
+- Without an Esri key the ground was near white; it now has muted land and sea tones.
+- Smoke and fires below the cloud tops are hidden from the seats.
+- Fixed: when a ship was damaged with a crew view open, its outer hull could fill the cockpit or tail turret. The damaged skin kept a frozen copy of the clipping planes (`crew-exterior.js`, covered by `test-m1-crew-exterior.js`).
+- Open: a small flat grey patch can still show beside the throttles on a damaged ship; probably an exterior damage piece added after the seat view opened. Not traced.
+- Open: a pink route disc is still visible on the horizon from some seats.
+- `verify-crew-compartments.js` fails, and failed before this work; it still expects the earlier model set.
+- Checked in headless Chrome with software rendering; frame rate on a real laptop is NOT measured.
+

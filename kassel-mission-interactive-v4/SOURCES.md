@@ -31,3 +31,16 @@ The actual mission now uses metre-based formation sampling and forward geometric
 | Fallback ground height | ESTIMATED | Existing render-terrain minimum .6 scene units; not a surveyed Tibenham elevation. DEM-backed positions still require runtime verification. |
 | Extended playback end | ESTIMATED | Full route ends at original 300 s cue, but remaining reconstructed loss/departure paths can keep running. Current maximum 2886.479 playback seconds is provisional and NOT a historical duration. UI and playback pacing still require review. |
 | Initial loss/departure attitude | ESTIMATED | Preserves actual runtime entry velocity, pitch and bank. Vertical Hermite slope is from the authored route, not an independently documented damage response. |
+
+## Undercast (crew views, 22 December 2026)
+
+| Item | Value | Label | Source |
+|---|---|---|---|
+| Cloud tops | 6,500 ft (drawn) | DOCUMENTED range 6,000-7,000 ft | https://kasselmission.org/mission/overview : thick undercast, base about 3,000 ft, tops 6,000-7,000 ft |
+| Cover | 9/10 | DOCUMENTED | Mercer crew account, "flying above a 9/10 overcast"; other crews recall 10/10 (`reference/society-crew-cms-snapshot.json`) |
+| Fighters rising from cloud | not animated | DOCUMENTED, conflicting | Several accounts have them coming up through or from the cloud below; others from high cloud behind, or from above |
+| Cloud shapes and where breaks fall | seeded pattern | ESTIMATED | No photograph or chart located |
+| Western edge, 4.5-7 degrees E | fades in/out | ESTIMATED | Crews also report 10/10 undercast during assembly over England; that is NOT yet drawn |
+| Relief from the seats | true proportion | DERIVED | Map relief is drawn about 12 times too tall against distance; corrected in crew views only |
+| Ground tones without satellite imagery | muted fields, woods, sea | ESTIMATED | Presentation only |
+

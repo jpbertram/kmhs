@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+global.window=global;(0,eval)(fs.readFileSync(path.join(__dirname,'../tmp/three-r128.js'),'utf8'));
+const T=global.THREE,S=require('./crew-sky.js');
+const M=7010/115,feet=y=>y*M/.3048;
+assert(feet(S.deckY())>=6000&&feet(S.deckY())<=7000,'deck top must sit in the documented 6,000-7,000 ft band');
+assert.equal(S.cover,.9);
+assert.equal(S.strength(1.159,115),0,'no deck claimed over Tibenham');
+assert.equal(S.strength(9.9,115),1);assert.equal(S.strength(9.9,S.deckY()-5),0,'deck is not drawn from below');
+const hm=111195*Math.cos(51.4*Math.PI/180)*(9.49-1.159)/1200,drawn=(115/7010)*1.55;
+const k=S.reliefScale(drawn,hm);
+assert(Math.abs(900*drawn*k*hm-900)<1e-6,'a 900 m hill must stand 900 m high against map distance');
+const a=S.field(64),b=S.field(64);assert.deepEqual(a,b,'deck must be repeatable');
+const scene=new T.Scene(),terrain=new T.Object3D(),cam=new T.PerspectiveCamera(),puff={visible:true};
+cam.position.set(570,115,300);
+const o={scene,camera:cam,terrain,reliefScale:k,longitude:9.9,clouds:[puff],crew:true};
+S.update(T,o);const deck=scene.getObjectByName('km-undercast');
+assert(deck.visible&&terrain.scale.y===k&&!puff.visible);
+o.crew=false;S.update(T,o);
+assert(!deck.visible&&terrain.scale.y===1&&puff.visible,'other views must be untouched');
+assert(S.hides(1,S.deckY()-1)&&!S.hides(1,S.deckY()+1)&&!S.hides(0,0));
+assert(!deck.children[0].material.depthTest&&deck.children[0].renderOrder>-9&&deck.children[0].renderOrder<0,'cloud paints after ground, before aircraft');
+// outer skin must not close over the windows from inside
+const C=require('./crew-compartments.js')||global.KasselCrewCompartments,cc=global.KasselCrewCompartments;
+const skin=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshStandardMaterial({side:T.DoubleSide})),g=new T.Group();skin.material.name='b24_ext';g.add(skin);
+cc.openSkin(T,g,'pilot');assert.equal(skin.material.side,T.DoubleSide);
+cc.openSkin(T,g,'nose');assert.equal(skin.material.side,T.FrontSide,'outer skin must be one-sided');
+console.log('PASS crew sky: documented cloud tops, true relief in seats, other views unchanged, outer skin one-sided');

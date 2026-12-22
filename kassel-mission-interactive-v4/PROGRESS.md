@@ -43,3 +43,4 @@
 - M1 NOT COMPLETE. Numerical passes are partial evidence, not full runtime/browser/terrain acceptance. M2 not started.
 - `PASS forward endpoint geometry: 359640 samples, 360 endpoint bearings, exact endpoints, forward launch and tangent-aligned motion; ESTIMATED routes, not aerodynamics`
 - 2026-11-18 (outside M1 scope, at JP's request): crew views use new compartment models (`crew-compartments.js`, `verify-crew-compartments.js` PASS); see INTERIOR-REBUILD-NOTES.md. Not browser-verified.
+- 2026-12-22 (outside M1 scope, at JP's request): crew views show the documented undercast, true-height relief and open nose/radio windows; `test-m1-crew-sky.js` PASS; see INTERIOR-REBUILD-NOTES.md.

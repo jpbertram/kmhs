@@ -4060,6 +4060,8 @@ V2.buildTerrainMesh=function(scene){
 
   function displace(){
     var pos=geo.attributes.position;
+    /* land and sea tones until imagery arrives, or for good without a key */
+    var tint=window.KasselCrewSky&&geo.setAttribute?new Float32Array(pos.count*3):null;
     for(var i=0;i<pos.count;i++){
       var x=pos.getX(i),z=pos.getZ(i);
       var e=V2.elevAt(x,z); /* meters; note plane rotation flips z sign? mapping uses scene z directly */
@@ -4069,7 +4071,9 @@ V2.buildTerrainMesh=function(scene){
       if(e<=-8){ y=WATER_Y; }
       else{ y=Math.max(0.6,e*ELEV_SCALE); }
       pos.setY(i,y);
+      if(tint){var gc=window.KasselCrewSky.groundColour(e,x,z);tint[i*3]=gc[0];tint[i*3+1]=gc[1];tint[i*3+2]=gc[2];}
     }
+    if(tint){geo.setAttribute('color',new THREE.BufferAttribute(tint,3));mat.vertexColors=true;mat.color.set(0xffffff);mat.needsUpdate=true;}
     pos.needsUpdate=true;
     geo.computeVertexNormals();
     recordGround();
@@ -4086,7 +4090,7 @@ V2.buildTerrainMesh=function(scene){
       uv.setXY(i,p[0]/(img.cols*256),1-p[1]/(img.rows*256));
     }
     uv.needsUpdate=true;
-    mat.map=tex;mat.color.set(0xffffff);
+    mat.map=tex;mat.vertexColors=false;mat.color.set(0xffffff);
     var container=scene===KM._s?KM._cont:document.getElementById('route-wrap');
     if(container&&!container.querySelector('.km-imagery-credit')){
       var credit=document.createElement('a');
@@ -7022,7 +7026,7 @@ function dmgPatchSkin(p,u){
   var inv=new THREE.Matrix4().copy(p.matrixWorld).invert(),done=new Map();
   p.traverse(function(o){
     if(!o.isMesh||!o.material||Array.isArray(o.material)||o.material.transparent)return;
-    for(var q=o;q&&q!==p;q=q.parent)if(q.name==='B-24J rotating propeller'||q.name==='km-ball-turret-exterior'||q.name==='km-damage'||q.name==='km-damage-interior')return;
+    for(var q=o;q&&q!==p;q=q.parent)if(q.name==='B-24J rotating propeller'||q.name==='km-ball-turret-exterior'||q.name==='km-damage'||q.name==='km-damage-interior'||(q.userData&&q.userData.sharedCompartment))return; /* never the crew's cabin */
     if(!o.material.isMeshStandardMaterial&&!o.material.isMeshPhongMaterial&&!o.material.isMeshLambertMaterial)return;
     var key=o.material,rel=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld),mk=key.uuid+rel.elements.map(function(e){return e.toFixed(3);}).join();
     var m=done.get(mk);
@@ -7148,12 +7152,39 @@ function dmgSectionAt(yb){
   return {a:.52,zc:.62,b:.62,n:3,zone:'tail'};
 }
 var DMG_ZONE_YB={nose:[1.7,3.4],flightdeck:[-.8,1.2],bombbay:[-2.8,-1.1],waist:[-10.6,-6.4],tail:[-14.1,-12.7]};
+/* Glazing triangles in front of this eye, in the aircraft's own frame, so
+   cracks lie on the panes instead of hanging in the air before the panel. */
+function glassPanes(p,eye,look,M){
+  var out=[];p.updateMatrixWorld(true);
+  var inv=new THREE.Matrix4().copy(p.matrixWorld).invert(),m=new THREE.Matrix4(),v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
+  p.traverse(function(o){
+    if(!o.isMesh||!/^b24_p?glass/.test(o.name))return;
+    var a=o.geometry.attributes.position,ix=o.geometry.index,arr=a.isInterleavedBufferAttribute?a.data.array:a.array;
+    /* r128 returns quantized integers from getX; restore the unit range */
+    var norm=a.normalized?(arr instanceof Int16Array?1/32767:arr instanceof Int8Array?1/127:arr instanceof Uint16Array?1/65535:1):1;
+    m.multiplyMatrices(inv,o.matrixWorld);
+    for(var t=0,n=ix?ix.count:a.count;t+2<n;t+=3){
+      for(var j=0;j<3;j++){var i=ix?ix.getX(t+j):t+j;v[j].set(a.getX(i)*norm,a.getY(i)*norm,a.getZ(i)*norm).applyMatrix4(m);}
+      var e1=v[1].clone().sub(v[0]),nrm=e1.cross(v[2].clone().sub(v[0])),area=nrm.length()/2;
+      if(area*M*M<.00005)continue; /* the panes are finely divided; skip slivers */
+      var at=v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1/3),to=at.clone().sub(eye),d=to.length()*M;
+      if(d<.35||d>1.7)continue;to.normalize();
+      if(to.dot(look)<.72||to.y<-.1)continue;
+      nrm.normalize();if(nrm.dot(to)>0)nrm.negate();
+      if(-nrm.dot(to)<.3)continue;
+      out.push({at:at,normal:nrm});
+    }
+  });
+  return out;
+}
 V2.updateInteriorDamage=function(p,st){
   var c=KM._camState,cc=window.KasselCrewCompartments,D=window.KasselAircraftDamage,u=p.userData;
   var active=c&&c.mode==='crew'&&c._intFor===p&&cc&&cc.toUnits;
   var station=active?c.crewPos:null;
   if(!active||!st){if(u.dmgInterior&&u.dmgInterior.parent)u.dmgInterior.parent.remove(u.dmgInterior);u.dmgInterior=null;return;}
-  var zones=D.STATION_ZONES[station]||[],sig=station+'|'+st.count+'|'+Object.keys(st.fires).join(',');
+  /* rebuilt once the cabin sections arrive: the cracks need their glass */
+  var cabinRoot=Array.isArray(V2._intActive)?V2._intActive[0]:V2._intActive;
+  var zones=D.STATION_ZONES[station]||[],sig=station+'|'+st.count+'|'+Object.keys(st.fires).join(',')+'|'+(cabinRoot?cabinRoot.children.length:0);
   if(!u.dmgInterior||u.dmgInterior.parent!==p||u.dmgInteriorSig!==sig){
     if(u.dmgInterior&&u.dmgInterior.parent)u.dmgInterior.parent.remove(u.dmgInterior);
     if(u.dmgInterior)u.dmgInterior.traverse(function(o){if(o.isSprite)o.material.dispose();else if(o.isMesh&&o.userData.dmgOwn)o.geometry.dispose();});
@@ -7181,10 +7212,13 @@ V2.updateInteriorDamage=function(p,st){
       var glass=st.glass[z];if(!glass||!seat)return;
       var eye=new THREE.Vector3(seat.offset.x,seat.offset.y,seat.offset.z),look=new THREE.Vector3(seat.look.x,seat.look.y,seat.look.z).normalize();
       var right=new THREE.Vector3().crossVectors(look,new THREE.Vector3(0,1,0)).normalize(),rnd=dmgRand(glass.seed);
+      var panes=glassPanes(p,eye,look,M);
       for(var k=0;k<2;k++){
-        var q=new THREE.Mesh(new THREE.PlaneGeometry(1,1),sh.crack);q.scale.setScalar((.34+rnd()*.14)/M);
-        q.position.copy(eye).addScaledVector(look,.55/M).addScaledVector(right,(k?-.22:.18)/M).add(new THREE.Vector3(0,(.06-k*.1)/M,0));
-        q.lookAt(eye);q.rotateZ(rnd()*6.28);g.add(q);
+        var pane=panes.length?panes[Math.floor(rnd()*panes.length)]:null;if(!pane)break;
+        var q=new THREE.Mesh(new THREE.PlaneGeometry(1,1),sh.crack);q.scale.setScalar((.24+rnd()*.12)/M);
+        q.position.copy(pane.at).addScaledVector(pane.normal,.006/M);
+        q.lookAt(q.position.clone().add(pane.normal));q.rotateZ(rnd()*6.28);g.add(q);
+        panes=panes.filter(function(o){return o.at.distanceTo(pane.at)>.3/M;});
       }
     });
     var fire=zones.filter(function(z){return st.fires[z];})[0],smoky=fire||zones.some(function(z){return st.damaged[z];})||
@@ -8348,13 +8382,15 @@ KM._buildAnimation=function(){
       /* Reconstruct loss trails from documentary time even while paused
          or after a seek. Other smoke effects keep their separate pool. */
       var smokeTime=KM._playbackSeconds??KMMissionTimeline.secondsAt(KM._missionT);
-      if(KM._lossSmoke&&(V2._lastLossSmokeTime!==smokeTime||V2._lastLossSmokeGround!==V2.groundRevision)){
-        V2._lastLossSmokeTime=smokeTime;V2._lastLossSmokeGround=V2.groundRevision;
+      var underDeck=(V2._deckAmount||0)>.5; /* smoke below the cloud tops is out of sight from a seat */
+      if(KM._lossSmoke&&(V2._lastLossSmokeTime!==smokeTime||V2._lastLossSmokeGround!==V2.groundRevision||V2._lastLossSmokeDeck!==underDeck)){
+        V2._lastLossSmokeTime=smokeTime;V2._lastLossSmokeDeck=underDeck;V2._lastLossSmokeGround=V2.groundRevision;
         var lossStates=all.map(function(p){return p.userData.v2;});
         var trailPoints=KasselLossSmoke.sample(lossStates,smokeTime,KMMissionTimeline,KasselLossTrajectory,true);
         var lossPool=KM._lossSmoke;
         for(var si=0;si<lossPool.count;si++){
           var spoint=trailPoints[si];
+          if(spoint&&underDeck&&window.KasselCrewSky.hides(V2._deckAmount,spoint.y))spoint=null;
           lossPool.pos[si*3]=spoint?spoint.x:-99999;
           lossPool.pos[si*3+1]=spoint?spoint.y:-99999;
           lossPool.pos[si*3+2]=spoint?spoint.z:-99999;
@@ -8395,7 +8431,7 @@ KM._buildAnimation=function(){
       }
       /* burning wreck columns — nothing burns before the battle */
       if(KM._missionT>=BATTLE_START)columns.forEach(function(c){
-        c.glow.material.opacity=0.45+Math.sin(elapsed*7+c.pos.x)*0.18;
+        c.glow.material.opacity=underDeck?0:0.45+Math.sin(elapsed*7+c.pos.x)*0.18;
         /* Ground smoke shares the deterministic loss pool above. */
       });
 
@@ -8452,6 +8488,16 @@ KM._buildAnimation=function(){
       if(KM._updateCamera)KM._updateCamera(camera,dt,elapsed);
     }catch(err){if((V2._frame&255)===0)console.error('KM v2 loop',err);}
     if(V2._crewExterior)V2._crewExterior.update();
+    /* the undercast and true-height hills, from the crew seats only */
+    if(window.KasselCrewSky){
+      var mpu=111195*Math.cos(51.4*Math.PI/180)*(GEO.xToLon(1)-GEO.xToLon(0));
+      var seated=KM._camState&&KM._camState.mode==='crew';
+      if(seated&&window.KasselCrewCompartments&&window.KasselCrewCompartments.useSkin)window.KasselCrewCompartments.useSkin(THREE,KM._camState.crewPos,V2._intActive);
+      V2._deckAmount=window.KasselCrewSky.update(THREE,{scene:scene,camera:camera,crew:!!seated,
+        terrain:V2._terrainMesh||(V2._terrainMesh=scene.getObjectByName('v2terrain')),reliefScale:window.KasselCrewSky.reliefScale(ELEV_SCALE,mpu),
+        longitude:GEO.xToLon(camera.position.x),anisotropy:renderer.capabilities.getMaxAnisotropy(),
+        clouds:(V2._cloudGroups||[]).filter(function(cg){return cg.group.parent===scene;}).map(function(cg){return cg.group;})});
+    }
     renderer.render(scene,camera);
   }
   animate();

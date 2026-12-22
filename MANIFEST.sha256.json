@@ -96,16 +96,16 @@
     "sha256": "aefd96772a90c42800b6e01abe6a929b2e4d092f52d7442e7c847c2da9aeff18"
   },
   "kassel-mission-interactive-v4/INTERIOR-REBUILD-NOTES.md": {
-    "bytes": 4658,
-    "sha256": "a6a851d4fb98f46e3d5f59de7b723aa061d6b74b62c5d9a4239ab1a8fbbfb31c"
+    "bytes": 6258,
+    "sha256": "acee96cfe72dc5dce2e59a48873a5895baa234a3faf9550f8c4af09ad806a6d2"
   },
   "kassel-mission-interactive-v4/ITERATION-NOTES.md": {
     "bytes": 4116,
     "sha256": "c0ddc69c9e0d233ca6a1b35307b8fd0c69edfc756da22bdcfe230c1800da9290"
   },
   "kassel-mission-interactive-v4/PROGRESS.md": {
-    "bytes": 7859,
-    "sha256": "fdf087415bcb7f734aa9498f676f06ea564f9c17b13bb38bc0d42e058cd203ec"
+    "bytes": 8058,
+    "sha256": "d84cea40909259e3f877589b61c409b151ad0f7a7964f3ab224610f16d08e68a"
   },
   "kassel-mission-interactive-v4/README-legacy-mission.md": {
     "bytes": 1413,
@@ -116,8 +116,8 @@
     "sha256": "408dc66154949fe49b88eac92b0957e24dfef07bf1dfe18efea0a45112ce01f7"
   },
   "kassel-mission-interactive-v4/SOURCES.md": {
-    "bytes": 4896,
-    "sha256": "0a8d68f7ab540351779f13272b90c3c6d424514bcce5ed99237676b46a602e43"
+    "bytes": 6011,
+    "sha256": "ac59cf8776a716eef8cd307fec16937d162e10468404f77ea3b30d748c97850d"
   },
   "kassel-mission-interactive-v4/STATION-AND-ATTITUDE-ITERATION.md": {
     "bytes": 4011,
@@ -248,12 +248,12 @@
     "sha256": "3fa916c9b9ab8330fa0634b393c9c3f02da1e11be8ce021a2d8cc21c0f05f6db"
   },
   "kassel-mission-interactive-v4/crew-compartments.js": {
-    "bytes": 9260,
-    "sha256": "30c2e70ad42ced7e4b302b006e7258d69e7d6e562855f1273d4a8bdc2dcb4fb9"
+    "bytes": 10412,
+    "sha256": "12e75b177fee747440a707629f24386120f20e13dbfd57ac8593b90ef8adc770"
   },
   "kassel-mission-interactive-v4/crew-exterior.js": {
-    "bytes": 1376,
-    "sha256": "9ac3b44a0c17aa165b9d4cd82c776feb13fe0d446fbc485ec4210c2cfa22f4c0"
+    "bytes": 2090,
+    "sha256": "34a94bc609c79b0a7d7c79fe7d446de07f216a37646d122e50befb26c8960e91"
   },
   "kassel-mission-interactive-v4/crew-loss-focus.js": {
     "bytes": 1052,
@@ -290,6 +290,10 @@
   "kassel-mission-interactive-v4/crew-sections/manifest.json": {
     "bytes": 1963,
     "sha256": "a04c3797f08c23b6d6ebaaa43e4683e02e60a1323cca33509cad7420a178b132"
+  },
+  "kassel-mission-interactive-v4/crew-sky.js": {
+    "bytes": 7652,
+    "sha256": "4823f5156d9d3e21846d0ae0c94cdb2b836de950b97ec3ddb579b0a1b851adec"
   },
   "kassel-mission-interactive-v4/crew-stations.js": {
     "bytes": 1444,
@@ -336,8 +340,8 @@
     "sha256": "ec4426568e2a8d75f9a602a8d2ed40f1e9d7c2e534847686cc8bd810ee296c22"
   },
   "kassel-mission-interactive-v4/km3d-v3.js": {
-    "bytes": 458659,
-    "sha256": "992feae7965e35226f0283e1fe85a66af33483c4da8a9e08ebd05c08821ce01e"
+    "bytes": 462254,
+    "sha256": "f51a3127f99fd2c6c096abb34db51d7e36285e8d882318252f023cb4881dee52"
   },
   "kassel-mission-interactive-v4/loss-smoke.js": {
     "bytes": 1710,
@@ -356,8 +360,8 @@
     "sha256": "2cc4d9d42473e2243c3d2cf9e6b66ec778fd1fa0fa60ed81b2c9f57434133802"
   },
   "kassel-mission-interactive-v4/mission-reconstruction.html": {
-    "bytes": 344578,
-    "sha256": "e7d036d15cd4fa7e31f709b43a9a2aeac93f466159527eb97de69b9a7f4f6a30"
+    "bytes": 344649,
+    "sha256": "4c3099ab737b30fee8bcf9e4ae6529e3caabcfe5406e240fe2c574377ebf0d1d"
   },
   "kassel-mission-interactive-v4/mission-timeline.js": {
     "bytes": 7303,
@@ -588,8 +592,12 @@
     "sha256": "1d4156c72a52d72e12dc9528149bd2ae9c6de448e111de64ce93cf8aab5e3712"
   },
   "kassel-mission-interactive-v4/test-m1-crew-exterior.js": {
-    "bytes": 1049,
-    "sha256": "ce8456aa5905127367cb8b8abe2a2064d56e271be6eae1f561d264b35d790754"
+    "bytes": 1716,
+    "sha256": "77ba620698c84838e7bce786dcd1dea1f604e90937e3346888ce3de130e3793d"
+  },
+  "kassel-mission-interactive-v4/test-m1-crew-sky.js": {
+    "bytes": 2214,
+    "sha256": "d10aa55453391c28530ab6ebb2875f8f220609ee622a3076b3231117b00b09c5"
   },
   "kassel-mission-interactive-v4/test-m1-fighters.js": {
     "bytes": 1631,
@@ -662,10 +670,6 @@
   "kassel-mission-interactive-v4/tools/crew-stations/README.md": {
     "bytes": 4522,
     "sha256": "d2add8910b2b8acb46c5ccf23070d3b06d27cfb20464fc672654b92f24a82f96"
-  },
-  "kassel-mission-interactive-v4/tools/crew-stations/__pycache__/b24lib.cpython-311.pyc": {
-    "bytes": 41092,
-    "sha256": "63d6e8ce32e3fddfacca48cd9e162b18d5e1e91d0d2d24d3289f608d3e479fa3"
   },
   "kassel-mission-interactive-v4/tools/crew-stations/aftdeck.py": {
     "bytes": 8063,
@@ -920,8 +924,8 @@
     "sha256": "9081355a91706c9da2f9da4e20e92f9ff8cbe8aa59d233e80770795776c3b316"
   },
   "run-m1.cjs": {
-    "bytes": 1086,
-    "sha256": "1abba9492101e253142c50eeb93c3650c17f85dbcd020e51672471e4b116dc21"
+    "bytes": 1108,
+    "sha256": "4819b58806a639066ca6f870cb6e5e041b19d629fe550c0604beaa8e4a1298d6"
   },
   "serve.cjs": {
     "bytes": 1270,

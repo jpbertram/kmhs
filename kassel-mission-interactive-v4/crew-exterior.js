@@ -24,11 +24,22 @@
    normalMatrix.getNormalMatrix(plane.matrixWorld);
    clips[0].setComponents(0,0,1,-width).applyMatrix4(plane.matrixWorld,normalMatrix);
    clips[1].setComponents(0,0,-1,-width).applyMatrix4(plane.matrixWorld,normalMatrix);
+   // Battle damage replaces a ship's skin while someone is aboard. The new
+   // material copied the old planes, so the outer hull stood still in space
+   // and then filled the cabin. Hand it the live planes instead.
+   for(const entry of meshes){
+    const now=entry.mesh.material;
+    if(now===entry.replacement||now===entry.adopted)continue;
+    entry.adopted=now;
+    for(const material of [].concat(now)){material.clippingPlanes=clips;material.clipIntersection=true;material.needsUpdate=true;}
+   }
   };
   update();
   return {update,dispose(){
    for(const entry of meshes){
-    entry.mesh.material=entry.original;
+    if(entry.adopted&&entry.mesh.material===entry.adopted){
+     for(const material of [].concat(entry.adopted)){material.clippingPlanes=null;material.clipIntersection=false;material.needsUpdate=true;}
+    }else entry.mesh.material=entry.original;
     for(const material of [].concat(entry.replacement))material.dispose();
    }
   }};
