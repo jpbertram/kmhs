@@ -10,3 +10,6 @@
   Kassel rescue the red nose and spinner were recoloured to the 361st Fighter
   Group's chrome yellow, the red tail to natural metal, and the "Noise Boy"
   name and B8 codes painted out. Stars, bars and stripes are unchanged.
+
+- `km-b24h-445th.glb`: B-24H/J exterior made for this project from JP Bertram's
+  1:48 display model (`tools/b24h-exterior`). No third-party geometry or textures.

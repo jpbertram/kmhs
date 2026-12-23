@@ -104,8 +104,8 @@
     "sha256": "c0ddc69c9e0d233ca6a1b35307b8fd0c69edfc756da22bdcfe230c1800da9290"
   },
   "kassel-mission-interactive-v4/PROGRESS.md": {
-    "bytes": 8058,
-    "sha256": "d84cea40909259e3f877589b61c409b151ad0f7a7964f3ab224610f16d08e68a"
+    "bytes": 8532,
+    "sha256": "2606154d0fab91b4ea3e499870177482edbd3f91f65501602780657b204faf97"
   },
   "kassel-mission-interactive-v4/README-legacy-mission.md": {
     "bytes": 1413,
@@ -116,8 +116,8 @@
     "sha256": "408dc66154949fe49b88eac92b0957e24dfef07bf1dfe18efea0a45112ce01f7"
   },
   "kassel-mission-interactive-v4/SOURCES.md": {
-    "bytes": 6011,
-    "sha256": "ac59cf8776a716eef8cd307fec16937d162e10468404f77ea3b30d748c97850d"
+    "bytes": 7440,
+    "sha256": "f4ef712ed562802bb09f989bb14009171804f823e4c4fb71f9ae23fee24ebc6a"
   },
   "kassel-mission-interactive-v4/STATION-AND-ATTITUDE-ITERATION.md": {
     "bytes": 4011,
@@ -152,8 +152,12 @@
     "sha256": "07563a8c2d9141f3f60ce89d59128c9bab1d97eb905606cbdfd5876f8ad6dd3c"
   },
   "kassel-mission-interactive-v4/aircraft/CREDITS.md": {
-    "bytes": 719,
-    "sha256": "386c8d0c6af2b196290568d4cf57dc258ac49f8668e18e409a85c836a1cbaad5"
+    "bytes": 883,
+    "sha256": "9e8a4b66de49ce3b42a24f98e112d5f559624621c38610e951b65e67a06fa667"
+  },
+  "kassel-mission-interactive-v4/aircraft/km-b24h-445th.glb": {
+    "bytes": 1861532,
+    "sha256": "c301f3593b6b1e7873a93ded495127555af98daec21786d0c37b64bdc29d7b40"
   },
   "kassel-mission-interactive-v4/aircraft/km-p51-361st.glb": {
     "bytes": 1619120,
@@ -210,6 +214,10 @@
   "kassel-mission-interactive-v4/b24-waist.glb": {
     "bytes": 1544244,
     "sha256": "e8a49cf0ec1987ba7dbb376a7fd39b54686727ce6751c2ff551a0be1b3b5f423"
+  },
+  "kassel-mission-interactive-v4/b24h-markings.js": {
+    "bytes": 4563,
+    "sha256": "fce181686b79ea83cf09260659fc73d404d7c3ded65182f5d9351794f2e6b7a7"
   },
   "kassel-mission-interactive-v4/b24j-interior-olive.obj": {
     "bytes": 24802899,
@@ -340,8 +348,8 @@
     "sha256": "ec4426568e2a8d75f9a602a8d2ed40f1e9d7c2e534847686cc8bd810ee296c22"
   },
   "kassel-mission-interactive-v4/km3d-v3.js": {
-    "bytes": 462254,
-    "sha256": "f51a3127f99fd2c6c096abb34db51d7e36285e8d882318252f023cb4881dee52"
+    "bytes": 463560,
+    "sha256": "76eb16549533c6578d328fab2d6d66c3af5a90dff1d3c5923b09f54ecfba1c92"
   },
   "kassel-mission-interactive-v4/loss-smoke.js": {
     "bytes": 1710,
@@ -360,8 +368,8 @@
     "sha256": "2cc4d9d42473e2243c3d2cf9e6b66ec778fd1fa0fa60ed81b2c9f57434133802"
   },
   "kassel-mission-interactive-v4/mission-reconstruction.html": {
-    "bytes": 344649,
-    "sha256": "4c3099ab737b30fee8bcf9e4ae6529e3caabcfe5406e240fe2c574377ebf0d1d"
+    "bytes": 344706,
+    "sha256": "b3ae539897692960101fcfb3a633b49962102ca3aade7610ab2fea968a59e327"
   },
   "kassel-mission-interactive-v4/mission-timeline.js": {
     "bytes": 7303,
@@ -450,6 +458,10 @@
   "kassel-mission-interactive-v4/reference/MINER-LOSS-EVIDENCE.md": {
     "bytes": 2235,
     "sha256": "402eaeb6c859739cad097589495b45463b5505452d96929e8fbcdc35d8a81ac4"
+  },
+  "kassel-mission-interactive-v4/reference/NOSE-ART.md": {
+    "bytes": 11484,
+    "sha256": "a1eaaa92542bd77ae917441b322959176fc5a5669d237c471a05371c2c59765a"
   },
   "kassel-mission-interactive-v4/reference/ONEDRIVE-ARCHIVE-ROUTE-REVIEW.md": {
     "bytes": 7608,
@@ -555,6 +567,10 @@
     "bytes": 2445,
     "sha256": "f7e9f3f742fcbfc679a5a11502910ebf96b1a44aa652aac838a73b96c497979b"
   },
+  "kassel-mission-interactive-v4/test-b24h-exterior.js": {
+    "bytes": 3662,
+    "sha256": "19a3fcb0d11a0752e8ccb26fb19c3b57f68abaf2a61bd4e6a567f1d4b92837bd"
+  },
   "kassel-mission-interactive-v4/test-bailout-exits.js": {
     "bytes": 2747,
     "sha256": "75f0a1729b64849cd70647ed065f501b90eafb1522125d849689a8d370f7960b"
@@ -658,6 +674,14 @@
   "kassel-mission-interactive-v4/textures/elevation-7-60-38.png": {
     "bytes": 5734331,
     "sha256": "da15a4498b26016ad11b3ead637e830fc5d4cdccbf5c9ec147f3db3ac9af3412"
+  },
+  "kassel-mission-interactive-v4/tools/b24h-exterior/README.md": {
+    "bytes": 954,
+    "sha256": "cc22a951e14464b3a9da33679440f5766c5693ae4c70ae672f8b6dc42e28673e"
+  },
+  "kassel-mission-interactive-v4/tools/b24h-exterior/build.py": {
+    "bytes": 16983,
+    "sha256": "092893cf84fda02f032812884e1f2f0583b0e728c2d704e18a9f6e4d6adeabc7"
   },
   "kassel-mission-interactive-v4/tools/cockpit-live/extract-gauges.mjs": {
     "bytes": 4584,
@@ -924,8 +948,8 @@
     "sha256": "9081355a91706c9da2f9da4e20e92f9ff8cbe8aa59d233e80770795776c3b316"
   },
   "run-m1.cjs": {
-    "bytes": 1108,
-    "sha256": "4819b58806a639066ca6f870cb6e5e041b19d629fe550c0604beaa8e4a1298d6"
+    "bytes": 1132,
+    "sha256": "99e39b6f741e408125b67f137ea0f381904fbe06c973a59a1aa6adca60c8bcf4"
   },
   "serve.cjs": {
     "bytes": 1270,

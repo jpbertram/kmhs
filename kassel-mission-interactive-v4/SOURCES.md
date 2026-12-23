@@ -44,3 +44,19 @@ The actual mission now uses metre-based formation sampling and forward geometric
 | Relief from the seats | true proportion | DERIVED | Map relief is drawn about 12 times too tall against distance; corrected in crew views only |
 | Ground tones without satellite imagery | muted fields, woods, sea | ESTIMATED | Presentation only |
 
+
+
+## Formation B-24 exterior and markings (23 December 2026)
+
+| Item | Value | Label | Source |
+|---|---|---|---|
+| Span, fin height, engine spacing, leading-edge sweep | 110 ft, 12 ft, 11 ft 1 in and 25 ft 7 in, 3 deg 30 min | DOCUMENTED | AN 01-5E-2, Museum of Flight node 30802; checked by `test-b24h-exterior.js` |
+| Skin between measured stations, turret outlines | drawn | ESTIMATED | Not museum-grade |
+| Previous model | replaced | DERIVED | `km-b24-olive.glb` carried "Diamond Lil" art, a glass nose and another group's tail; its outer leading edges were lost in compression |
+| Black tail, white horizontal stripe, black letter | all ships | DOCUMENTED for the group; proportions ESTIMATED | 445th BG tail records, 44-10511 |
+| Squadron codes and aircraft letters | 31 of 35 letters | DOCUMENTED | `reference/NOSE-ART.md`; Elder's N is from b24bestweb and one list gives IS instead of RN |
+| Letters for Reynolds, Jones, Mowat, Fromm | blank stripe | UNKNOWN | Not found |
+| Natural metal: Bruland, Baynham, Schaen | bare metal | DOCUMENTED | Aircraft records |
+| Olive drab over gray on the other 32 | default | ESTIMATED | Later J models were probably natural metal; needs photographs |
+| Lettering style, code position, marking colours on olive ships, circle F on every right wing | drawn | ESTIMATED | Circle F recorded for one natural-metal ship |
+| Nose art | not drawn | - | Names known, artwork not confirmed |

@@ -5174,42 +5174,42 @@ V2.ROSTER=[
  /* 700th — Lead Squadron */
  {p:'Chilton', sq:'700th',rel:1, fate:'r',ft:70, serial:'42-51541',type:'B-24J',chutes:4},
  {p:'Uebelhoer',sq:'700th',rel:2, fate:'g',serial:'42-51547',type:'B-24J-5'},
- {p:'Hunter',  sq:'700th',rel:3, fate:'p',ft:110,type:'B-24H'},
- {p:'French',  sq:'700th',rel:4, fate:'p',ft:145,serial:'42-50784',type:'B-24J'},
+ {p:'Hunter',  sq:'700th',rel:3, fate:'p',ft:110,type:'B-24H',serial:'42-94810',nick:'Terrible Terry\'s Terror'},
+ {p:'French',  sq:'700th',rel:4, fate:'p',ft:145,serial:'42-50784',type:'B-24J',nick:'Asbestos Alice'},
  {p:'Bruce',   sq:'700th',rel:5, fate:'r',ft:84, serial:'42-95128',type:'B-24H',nick:'Bonnie Vee',chutes:2},
  {p:'Pearson', sq:'700th',rel:7, fate:'r',ft:112,serial:'44-10497',type:'B-24J',chutes:5},
  {p:'Carrow',  sq:'700th',rel:9, fate:'r',ft:140,serial:'42-110022',type:'B-24J',nick:'Patches',chutes:4},
- {p:'Heitz',   sq:'700th',rel:10,fate:'p',ft:175,serial:'42-95210',type:'B-24H',nick:'Uncle'},
+ {p:'Heitz',   sq:'700th',rel:10,fate:'p',ft:175,serial:'42-95210',type:'B-24H',nick:'Bugs Bunny'},
  {p:'Hautman', sq:'700th',rel:11,fate:'r',ft:170,serial:'42-109789',nick:'Mairzy Doats',chutes:5},
- {p:'Hansen',  sq:'700th',rel:12,fate:'r',ft:195,chutes:5},
+ {p:'Hansen',  sq:'700th',rel:12,fate:'r',ft:195,chutes:5,serial:'42-95078',nick:'Hare Force'},
  /* 701st — High-high Right */
  {p:'Smith',   sq:'701st',rel:1, fate:'g',serial:'42-50710',type:'B-24J',nick:'Maria Lupine'},
- {p:'Walther', sq:'701st',rel:2, fate:'r',ft:96,type:'B-24J',chutes:5},
+ {p:'Walther', sq:'701st',rel:2, fate:'r',ft:96,type:'B-24J',chutes:5,serial:'44-10490',nick:'Jane'},
  {p:'Dewey',   sq:'701st',rel:3, fate:'b',ft:130,serial:'42-50855',type:'B-24J'},
  {p:'Golden',  sq:'701st',rel:7, fate:'r',ft:128,serial:'42-94863',type:'B-24H',nick:'Ole Baldy',chutes:6},
- {p:'Swofford',sq:'701st',rel:9, fate:'g',type:'B-24H'},
- {p:'Reynolds',sq:'701st',rel:10,fate:'r',ft:188,type:'B-24J',chutes:5},
- {p:'Bruland', sq:'701st',rel:12,fate:'r',ft:210,chutes:6},
+ {p:'Swofford',sq:'701st',rel:9, fate:'g',type:'B-24H',serial:'42-51105',nick:'Sweetest Rose of Texas'},
+ {p:'Reynolds',sq:'701st',rel:10,fate:'r',ft:188,type:'B-24J',chutes:5,serial:'42-50579',nick:'Little Audrey'},
+ {p:'Bruland', sq:'701st',rel:12,fate:'r',ft:210,chutes:6,serial:'41-28922',nick:'Texas Rose'},
  /* 702nd — High Right, 9 of 10 lost */
  {p:'Miner',   sq:'702nd',rel:1, fate:'r',ft:52, serial:'42-50961',type:'B-24J',chutes:7},
- {p:'Sollien', sq:'702nd',rel:2, fate:'r',ft:64, type:'B-24H',chutes:5},
- {p:'Jones',   sq:'702nd',rel:3, fate:'r',ft:75, serial:'41-29542',type:'B-24H',chutes:5},
+ {p:'Sollien', sq:'702nd',rel:2, fate:'r',ft:64, type:'B-24H',chutes:5,serial:'42-50321',nick:'Fort Worth Maid'},
+ {p:'Jones',   sq:'702nd',rel:3, fate:'r',ft:75, serial:'41-29542',type:'B-24H',chutes:5,nick:'Rough House Kate'},
  {p:'Baynham', sq:'702nd',rel:4, fate:'r',ft:88, serial:'42-50383',type:'B-24H',nick:'King Kong',chutes:5},
- {p:'Brent',   sq:'702nd',rel:5, fate:'r',ft:101,type:'B-24H',nick:'Eileen',chutes:4},
+ {p:'Brent',   sq:'702nd',rel:5, fate:'r',ft:101,type:'B-24H',nick:'Eileen',chutes:4,serial:'42-50324'},
  {p:'Schaen',  sq:'702nd',rel:7, fate:'r',ft:118,serial:'44-10511',type:'B-24J',chutes:5},
- {p:'Potts',   sq:'702nd',rel:9, fate:'r',ft:132,chutes:5},
- {p:'Donald',  sq:'702nd',rel:10,fate:'r',ft:149,chutes:5},
- {p:'Warman',  sq:'702nd',rel:11,fate:'r',ft:166,chutes:4},
- {p:'Krivik',  sq:'702nd',rel:12,fate:'b',ft:190,type:'B-24J',nick:'Percy'},
+ {p:'Potts',   sq:'702nd',rel:9, fate:'r',ft:132,chutes:5,serial:'42-50340'},
+ {p:'Donald',  sq:'702nd',rel:10,fate:'r',ft:149,chutes:5,serial:'42-51287'},
+ {p:'Warman',  sq:'702nd',rel:11,fate:'r',ft:166,chutes:4,serial:'42-100308',nick:'Our Gal'},
+ {p:'Krivik',  sq:'702nd',rel:12,fate:'b',ft:190,type:'B-24J',nick:'Percy',serial:'42-100331'},
  /* 703rd — Low Left / slot */
  {p:'Isom',    sq:'703rd',rel:1, fate:'g',serial:'42-50811',type:'B-24J',nick:'Patty Girl'},
- {p:'Johnson', sq:'703rd',rel:2, fate:'r',ft:60,chutes:5},
- {p:'Mercer',  sq:'703rd',rel:3, fate:'b',ft:160},
- {p:'Bolin',   sq:'703rd',rel:4, fate:'r',ft:92,chutes:4},
- {p:'Elder',   sq:'703rd',rel:7, fate:'r',ft:124,chutes:5},
- {p:'Seeds',   sq:'703rd',rel:9, fate:'r',ft:152,chutes:5},
- {p:'Mowat',   sq:'703rd',rel:10,fate:'r',ft:184,chutes:5},
- {p:'Fromm',   sq:'703rd',rel:11,fate:'r',ft:215,chutes:5}
+ {p:'Johnson', sq:'703rd',rel:2, fate:'r',ft:60,chutes:5,serial:'42-51342',nick:'Fridget Bridget'},
+ {p:'Mercer',  sq:'703rd',rel:3, fate:'b',ft:160,serial:'42-51549'},
+ {p:'Bolin',   sq:'703rd',rel:4, fate:'r',ft:92,chutes:4,serial:'42-51355'},
+ {p:'Elder',   sq:'703rd',rel:7, fate:'r',ft:124,chutes:5,serial:'41-29579',nick:'Clay Pigeon'},
+ {p:'Seeds',   sq:'703rd',rel:9, fate:'r',ft:152,chutes:5,serial:'42-110073'},
+ {p:'Mowat',   sq:'703rd',rel:10,fate:'r',ft:184,chutes:5,serial:'42-51532',nick:'Hot Rock'},
+ {p:'Fromm',   sq:'703rd',rel:11,fate:'r',ft:215,chutes:5,serial:'42-51080'}
 ];
 var FATE_TYPE={r:'shot_down',p:'exit_allied',b:'exit_west',g:'rtb'};
 /* Archive Formations025.pdf, printed page 24: squadron beneath each
@@ -5534,11 +5534,13 @@ V2.setCrashLabels=function(scene,visible){
    every existing aircraft is swapped in place. */
 
 V2.MODEL_URLS={
-  /* The purpose-built olive-drab exterior is the formation model. The
-     supplied 8 MB interior aircraft is fetched separately, and only for
-     the ship whose crew station is open. Besides restoring the correct
-     wartime skin, this avoids rendering 35 copies of the full interior. */
-  b24lo:'https://cdn.prod.website-files.com/642b4bd98014250aa392775f/6a2ae0629d4e48a4e049a072_km-b24-olive.glb',
+  /* The formation model: a nose-turret B-24H built to the erection manual's
+     dimensions (tools/b24h-exterior), marked per ship by b24h-markings.js.
+     It replaces km-b24-olive.glb, a compressed copy of the "Diamond Lil"
+     warbird: glass nose, another group's tail, wing leading edges missing.
+     The supplied 8 MB interior aircraft is still fetched separately, and
+     only for the ship whose crew station is open. */
+  b24lo:'aircraft/km-b24h-445th.glb',
   /* The prior BF 109 GLB contains a broken animation accessor and fails
      inside GLTFLoader. Keep the documented procedural 109 silhouette
      instead; it is complete, correctly oriented, and has a live prop. */
@@ -5550,17 +5552,12 @@ V2.MODEL_URLS={
   fw190:'https://cdn.prod.website-files.com/642b4bd98014250aa392775f/6a2b19ef0caf522b3019d402_km-fw190.glb'
 };
 V2.MODEL_CFG={
-  /* No gear filter on the olive exterior: its rest pose already has the
-     gear retracted, and the "gear" nodes include the nose-gear doors and
-     the wing well fillers. Dropping them left open grids on top of both
-     wings beside the inboard nacelles and holes under the nose. */
+  /* nativeFit is the scale and offset the previous formation model came out
+     with. Bailout exits, damage zones, propellers and cameras are calibrated
+     to it, so the new hull is placed by it instead of by its own bounds. */
   b24lo:{len:33,rotY:Math.PI/2,centerX:-2.7,centerY:0.3,
     forceRotY:Math.PI/2,
-    /* Object_1681 is the airframe's internal rib and spar structure (one
-       9,600-vertex mesh spanning both wings). Its ribs poke through the
-       wing skin between the nacelles as a black grid; the formation
-       exterior doesn't need it. */
-    dropMeshRe:/^Object_1681$/},
+    nativeFit:{scale:1.6466462124,position:[1.2393092425,-0.1102727623,0]}},
   /* the 109's canopy frame outscores its fin in the top-vertex test,
      putting the "fin" forward of center — flip it */
   /* the NEW fighters have named nodes: real props spin, real landing
@@ -5798,8 +5795,11 @@ V2.prepareTemplate=function(gltf,key){
         if(mat.metalness!==undefined)mat.metalness=Math.min(mat.metalness,0.35);
       }
     }
-    var merged=geos.length===1?geos[0]:mergeGeos(geos);
-    inner.add(new THREE.Mesh(merged,mat));
+    var merged=geos.length===1?geos[0]:mergeGeos(geos),skinMesh=new THREE.Mesh(merged,mat);
+    if(mat&&/^km-b24h-(marking|insignia)$/.test(mat.name||'')){mat.polygonOffset=true;mat.polygonOffsetFactor=-2;mat.polygonOffsetUnits=-2;}
+    /* the marking sheet is blank until dmgFit paints this ship's own */
+    if(mat&&mat.name==='km-b24h-marking')skinMesh.visible=false;
+    inner.add(skinMesh);
   });
   if(ballParts.length){
     var ballGroup=new THREE.Group(),ballMat=new Map();ballGroup.name='km-ball-turret-exterior';
@@ -5832,12 +5832,13 @@ V2.prepareTemplate=function(gltf,key){
   if(airframeBounds){orient.updateMatrix();bb.copy(airframeBounds.clone().applyMatrix4(orient.matrix));}
   var c2=bb.getCenter(new THREE.Vector3());
   orient.position.set(cfg.centerX-c2.x,cfg.centerY-c2.y,-c2.z);
+  if(cfg.nativeFit){orient.scale.setScalar(cfg.nativeFit.scale);orient.position.fromArray(cfg.nativeFit.position);}
   if(key==='b24lo'){orient.updateMatrix();holder.userData.nativeMatrix=orient.matrix.toArray();}
   if(isB24&&typeof makeProp==='function'){
     orient.updateMatrix();
     [[-7.80,0.095,2.91],[-3.38,-0.055,3.20],[3.38,-0.055,3.21],[7.79,0.095,2.90]]
       .forEach(function(np){
-        var propFit=makeProp(0.90,3);
+        var propFit=makeProp(0.99,3); /* 11 ft 7 in diameter (AN 01-5E-2) */
         propFit.name='B-24J rotating propeller';
         propFit.position.copy(new THREE.Vector3(np[0],np[1],np[2]).applyMatrix4(orient.matrix));
         holder.add(propFit);
@@ -6971,7 +6972,12 @@ function dmgSurface(){
   var BX=window.KasselBailoutExits;
   if(BX)Object.keys(BX.EXITS).forEach(function(k){
     var e=BX.EXITS[k],hit=null;
-    if(e.side==='belly')hit=cast('exit',new THREE.Vector3(e.x,-40,0),new THREE.Vector3(0,1,0));
+    if(e.side==='belly'){
+      hit=cast('exit',new THREE.Vector3(e.x,-40,0),new THREE.Vector3(0,1,0));
+      /* the hatch is an open hole in the hull: a probe through it meets the
+         roof or nothing, so take the belly at the hatch's edge instead */
+      for(var dx=.3;dx<2&&(!hit||hit.p.y>-.5);dx+=.3){hit=cast('exit',new THREE.Vector3(e.x+dx,-40,0),new THREE.Vector3(0,1,0));if(hit)hit={p:new THREE.Vector3(e.x,hit.p.y,0),n:hit.n};}
+    }
     else if(e.side==='top')hit=cast('exit',new THREE.Vector3(e.x,40,0),new THREE.Vector3(0,-1,0),2.6);
     else if(e.side==='waist'){out.exits[k+'_L']=cast('exit',new THREE.Vector3(e.x,.6,-60),new THREE.Vector3(0,0,1),2.6);hit=cast('exit',new THREE.Vector3(e.x,.6,60),new THREE.Vector3(0,0,-1),2.6);}
     else hit={p:new THREE.Vector3(),n:new THREE.Vector3(0,-1,0)};
@@ -7000,6 +7006,7 @@ function dmgFit(p,pd,D){
   var holder=null;p.children.forEach(function(ch){if(!holder&&ch.children&&ch.children.length)holder=ch;});
   if(!holder||p.userData.dmgFitFor===holder)return;
   p.userData.dmgFitFor=holder;
+  if(window.KasselB24Markings)window.KasselB24Markings.dress(THREE,holder,pd);
   var fit=D.fit(pd.pilot);
   holder.traverse(function(o){if(o.name==='km-ball-turret-exterior')o.visible=fit.ballTurret;});
   if(fit.h2xDome&&V2.templates&&V2.templates.b24lo){
