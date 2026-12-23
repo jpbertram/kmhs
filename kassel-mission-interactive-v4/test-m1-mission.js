@@ -2,7 +2,7 @@
 // Exercise the actual mission's placement function, not the turn demonstration.
 const fs=require('node:fs'),vm=require('node:vm'),T=require('../tmp/three-r128.js');
 const src=fs.readFileSync(__dirname+'/km3d-v3.js','utf8');
-const ctx={V2:{},Math,RETURN_START:.92,THREE:T,ELEV_SCALE:(115/7010)*1.55,KasselAircraftMapScale:require('./aircraft-map-scale'),KasselFormationKinematics:require('./formation-kinematics.js')};vm.createContext(ctx);
+const ctx={V2:{},Math,RETURN_START:.92,THREE:T,ELEV_SCALE:115/7010,KasselAircraftMapScale:require('./aircraft-map-scale'),KasselFormationKinematics:require('./formation-kinematics.js')};vm.createContext(ctx);
 for(const name of ['V2.routeGeo','V2.returnGeo','V2.routeEventGeo','V2.ROSTER']){
  const tail=src.slice(src.indexOf(name+'=[')),end=/^\]\s*;?/m.exec(tail);vm.runInContext(tail.slice(0,end.index+end[0].length),ctx);
 }

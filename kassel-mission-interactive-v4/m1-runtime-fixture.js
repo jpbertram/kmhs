@@ -4,7 +4,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),T=require('../tmp/three-r128.js');
 module.exports=function(){
  const src=fs.readFileSync(__dirname+'/km3d-v3.js','utf8');
- const ctx={V2:{},Math,THREE:T,RETURN_START:.92,BATTLE_START:.84,BATTLE_FRAC:.08,BATTLE_SPAN:420,ELEV_SCALE:(115/7010)*1.55,
+ const ctx={V2:{},Math,THREE:T,RETURN_START:.92,BATTLE_START:.84,BATTLE_FRAC:.08,BATTLE_SPAN:420,ELEV_SCALE:115/7010,
   KMMissionTimeline:require('./mission-timeline'),KasselFormationKinematics:require('./formation-kinematics'),
   KasselFighterTargeting:require('./fighter-targeting'),fireTracer(){},
   KasselFlightAttitude:require('./flight-attitude'),KasselLossTrajectory:require('./loss-trajectory'),KasselForwardEndpointRoute:require('./forward-endpoint-route'),KasselAircraftMapScale:require('./aircraft-map-scale'),

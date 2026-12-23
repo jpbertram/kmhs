@@ -60,3 +60,17 @@ The actual mission now uses metre-based formation sampling and forward geometric
 | Olive drab over gray on the other 32 | default | ESTIMATED | Later J models were probably natural metal; needs photographs |
 | Lettering style, code position, marking colours on olive ships, circle F on every right wing | drawn | ESTIMATED | Circle F recorded for one natural-metal ship |
 | Nose art | not drawn | - | Names known, artwork not confirmed |
+
+
+## Ground, sun and break-up (23 December 2026)
+
+| Item | Value | Label | Source |
+|---|---|---|---|
+| Ground picture | Sentinel-2 cloudless 2017 | DOCUMENTED place, MODERN date | EOX IT Services GmbH, contains modified Copernicus Sentinel data 2017, CC BY 4.0. Towns, roads and field sizes are 2017, not 1944 |
+| Colour grading, sea tone | `tools/ground-imagery.py` | ESTIMATED | Presentation |
+| Strips, furrows, hedges, lanes, trees, farms | drawn, steered by the picture | ESTIMATED | Not a record of any real field or farm |
+| Hill height | same scale as aircraft height | DERIVED | Was a further 1.55 times too tall. Peaks far from the route are smoothed |
+| Sun height and bearing | 30.5 deg, 141 deg at the attack | DERIVED | Solar position for 27 September 1944 from the on-screen clock; British time UTC+1, German time UTC+2 |
+| Tail lost: Chilton, Carrow, Brent, Walther, Bolin; both wings: Seeds; left wing tip: Hansen; right rudder: French | cut from the ship's own skin | DOCUMENTED part, ESTIMATED tear line | Crew accounts, `aircraft-damage-data.js` |
+| Other parts lost by Bolin, Potts, Bruce, Hansen | drawn | INFERRED | Accounts say the ship exploded, not which parts went |
+| How torn parts fly, and exactly when | drawn | ESTIMATED | |

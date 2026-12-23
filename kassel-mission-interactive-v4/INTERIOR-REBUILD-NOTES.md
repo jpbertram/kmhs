@@ -45,3 +45,9 @@ Syntax checks and existing timing/roster regression suite pass. Live browser: al
 - `verify-crew-compartments.js` fails, and failed before this work; it still expects the earlier model set.
 - Checked in headless Chrome with software rendering; frame rate on a real laptop is NOT measured.
 
+
+# Interior check against AN 01-5E-2 — December 23, 2026
+
+- The bomb bay section is 4.16 m long; the manual's stations 4.0 to 6.0 make it about 5.4 m. The waist and tail sections therefore sit about 1 m too far forward. NOT fixed: it needs the section models rebuilt.
+- Radio operator on the right and the waist guns' distance behind the bay agree with the display model.
+- Fittings and panel detail have not been checked against a factory drawing.

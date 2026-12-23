@@ -3675,8 +3675,9 @@ V2.GEO=GEO;
 /* oversized so the horizon never shows a ledge inside the view */
 var TER={W:4200,D:3000,SEGX:440,SEGZ:312};
 /* meters → scene units. 23,000 ft (7010 m) ≈ y=115 in the route curve.
-   1.55× vertical exaggeration so the Harz/Thuringian relief reads. */
-var ELEV_SCALE=(115/7010)*1.55;
+   Hills use the same height scale as the aircraft, so clearances read true.
+   (They were drawn a further 1.55 times too tall.) */
+var ELEV_SCALE=115/7010;
 
 /* ──────────────────────── TILE FETCHING ──────────────────────── */
 function tile2lon(x,z){return x/Math.pow(2,z)*360-180;}
@@ -4065,6 +4066,13 @@ V2.buildTerrainMesh=function(scene){
     for(var i=0;i<pos.count;i++){
       var x=pos.getX(i),z=pos.getZ(i);
       var e=V2.elevAt(x,z); /* meters; note plane rotation flips z sign? mapping uses scene z directly */
+      /* Far beyond the route the mesh is much coarser than the peaks, which
+         drew the Alps and Wales as saw teeth. Smooth and ease them there. */
+      var lonV=GEO.xToLon(x),latV=GEO.zToLat(z),far=Math.max(0,Math.min(1,Math.max(.2-lonV,lonV-12,49.4-latV,latV-53.4)/1.2));
+      if(far>0&&e>120){
+        var es=0;for(var sx=-2;sx<=2;sx++)for(var sz=-2;sz<=2;sz++)es+=Math.max(0,V2.elevAt(x+sx*6,z+sz*6))/25;
+        es=es>500?500+(es-500)*.35:es;e+=(es-e)*far;
+      }
       var y;
       /* the sea is FLAT terrain at a fixed level — the imagery shows
          the water; no separate plane to fight the coastline */
@@ -4273,10 +4281,25 @@ V2.buildTerrainMesh=function(scene){
     recordGround();
   }
 
+  /* bundled ground picture and close-up land cover (ground-cover.js) */
+  function groundCover(){
+    var G=window.KasselGroundCover;if(!G||!V2.dem)return Promise.resolve(false);
+    return G.load(THREE).then(function(){
+      V2.groundTileAt=function(x,z){var p=sceneToRectPx(V2.dem,x,z);return [V2.dem.x0+p[0]/256,V2.dem.y0+p[1]/256];};
+      G.apply(THREE,mat,geo,V2.groundTileAt);
+      var box=scene===KM._s?KM._cont:document.getElementById('route-wrap');
+      if(box&&!box.querySelector('.km-imagery-credit')){
+        var a=document.createElement('a');a.className='km-imagery-credit';a.href='https://s2maps.eu';a.target='_blank';a.rel='noopener';a.textContent=G.CREDIT;box.appendChild(a);
+      }
+      return true;
+    }).catch(function(e){console.warn('KM v2: bundled ground picture unavailable',e);return false;});
+  }
+
   V2.loadDEM().then(function(){displace();
+    return groundCover().then(function(done){if(done)return;
     return V2.loadImagery().then(function(imagery){if(imagery)texture();}).catch(function(){
       console.warn('KM v2: imagery unavailable, retaining elevation geometry');
-    });
+    });});
   }).catch(function(err){
     console.warn('KM v2: elevation unavailable, using fallback terrain',err);
     fallback();
@@ -6763,42 +6786,16 @@ function spawnDevastation(scene,pos,profile,seed,forward,modelScale){
     items.push({o:sp,kind:'puff',v:new THREE.Vector3(
       (rnd(i*7)-0.5)*10,(rnd(i*7+1))*9,(rnd(i*7+2)-0.5)*10),base:sc,hot:hot});
   }
-  var drab=new THREE.MeshStandardMaterial({color:0x343b24,metalness:0.35,roughness:0.72});
-  var metal=new THREE.MeshStandardMaterial({color:0x62676c,metalness:0.8,roughness:0.38});
-  // Major pieces are visual proxies for the recorded kind of separation.
-  var motion=profile.motion;
-  if(motion==='breakup'||motion==='rammed_tail'||motion==='wingless_roll'){
-    var fwd=forward||new THREE.Vector3(1,0,0);
-    var sideAxis=new THREE.Vector3(-fwd.z,0,fwd.x);
-    var separation=motion==='wingless_roll'?[-1,1]:[0];
-    separation.forEach(function(side){
-      var piece=new THREE.Group();
-      piece.rotation.y=-Math.atan2(fwd.z,fwd.x);
-      var section=new THREE.Mesh(side?new THREE.BoxGeometry(4,.28,11):
-        new THREE.CylinderGeometry(.52,1.03,6.8,14),drab);
-      if(side)section.position.z=side*5;
-      else section.rotation.z=Math.PI/2;
-      piece.add(section);
-      if(!side){
-        var tailplane=new THREE.Mesh(new THREE.BoxGeometry(1.85,.16,6),drab);
-        tailplane.position.x=-2.2;piece.add(tailplane);
-        [-2.7,2.7].forEach(function(z){
-          var fin=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),drab);
-          fin.scale.set(.9,1.05,.09);fin.position.set(-2.3,.61,z);piece.add(fin);
-        });
-        piece.position.set(-fwd.x*7,0,-fwd.z*7);
-      }
-      grp.add(piece);
-      items.push({o:piece,kind:'debris',v:fwd.clone().multiplyScalar(side?9:4).addScaledVector(sideAxis,side*11),
-        spin:new THREE.Vector3(side*.85,.35,side?-.48:.74)});
-    });
-  }
+  var drab=new THREE.MeshStandardMaterial({color:0x343b24,metalness:0.1,roughness:0.8,side:THREE.DoubleSide});
+  var metal=new THREE.MeshStandardMaterial({color:0x62676c,metalness:0.35,roughness:0.5,side:THREE.DoubleSide});
+  /* the tail, wings and other large parts are cut from the ship itself (dmgBreakup) */
   for(var d=0;d<12;d++){
     var large=d<4;
-    var shard=new THREE.Mesh(new THREE.BoxGeometry(
-      large?2.8+rnd(90+d)*3:0.35+rnd(90+d),
-      large?0.18:0.12,
-      large?0.8+rnd(120+d)*1.8:0.25+rnd(120+d)*0.8),d%3?drab:metal);
+    /* crumpled skin panels, not boxes */
+    var sheet=new THREE.PlaneGeometry(large?1.1+rnd(90+d)*1.4:.25+rnd(90+d)*.5,large?.7+rnd(120+d)*.9:.2+rnd(120+d)*.4,4,3),sp3=sheet.attributes.position;
+    for(var vi=0;vi<sp3.count;vi++)sp3.setXYZ(vi,sp3.getX(vi)+(rnd(700+d*31+vi)-.5)*.22,sp3.getY(vi)+(rnd(900+d*31+vi)-.5)*.22,(rnd(1100+d*31+vi)-.5)*.34+Math.pow(sp3.getX(vi),2)*.25);
+    sheet.computeVertexNormals();
+    var shard=new THREE.Mesh(sheet,d%3?drab:metal);
     shard.position.set((rnd(200+d)-0.5)*5,(rnd(240+d)-0.5)*4,(rnd(280+d)-0.5)*5);
     grp.add(shard);
     var f=forward||new THREE.Vector3(1,0,0);
@@ -7063,12 +7060,78 @@ function dmgOpenings(surf,open,g,sh){
   if(open.top_hatch&&X.top_hatch)out.push(rect(X.top_hatch.p.clone(),.38,.3,1));
   return out;
 }
+/* Large parts torn off (b24-breakup.js): the ship's own skin, split along a
+   ragged line. The part that leaves is a separate object in the scene. */
+function dmgBreakup(p,pd,cue){
+  var B=window.KasselB24Breakup,u=p.userData,v=u.v2;if(!B||!u.dmgFitFor)return;
+  var list=[],since=null;
+  B.plan(pd.pilot,true).forEach(function(c){(u.dmgEvents||[]).forEach(function(ev){if(c.match.test(ev.quote||'')&&cue>=ev.at)list.push(Object.assign({cue:ev.at},c));});});
+  if(v&&v.profile&&v.profile.event!=null&&v.dur&&v.startPos&&u.alive===false){
+    var ec=v.ft+v.profile.event*v.dur;
+    if(cue>=ec){since=ec;B.plan(pd.pilot).forEach(function(c){list.unshift(Object.assign({cue:ec},c));});}
+  }
+  /* a lost wing takes its tip with it */
+  if(list.some(function(c){return c.kind==='port_wing';}))list=list.filter(function(c){return c.kind!=='port_tip';});
+  var sig=list.map(function(c){return c.kind;}).join();
+  /* never enumerable: plane.clone() serialises userData, and this holds meshes */
+  if(!Object.getOwnPropertyDescriptor(u,'brk'))Object.defineProperty(u,'brk',{value:null,writable:true,enumerable:false,configurable:true});
+  if(u.brkSig!==sig||u.brkFor!==u.dmgFitFor){
+    if(u.brk){u.brk.frag.forEach(function(f){if(f.parent)f.parent.remove(f);});u.brk.gone.forEach(function(g){if(g.parent)g.parent.remove(g);});u.brk.src.forEach(function(m,i){m.visible=u.brk.was[i];});u.brk.props.forEach(function(o){delete o.userData.tornOff;o.visible=true;});}
+    u.brk=null;u.brkSig=sig;u.brkFor=u.dmgFitFor;
+    if(sig){
+      var holder=u.dmgFitFor,src=[];holder.updateMatrixWorld(true);
+      holder.traverse(function(o){if(o.isMesh&&o.material&&/^km-b24h-/.test(o.material.name||'')&&!o.userData.fragment)src.push(o);});
+      if(src.length){
+        var cut=B.pieces(THREE,'b24lo',src,list),brk=u.brk={src:src,was:src.map(function(m){return m.visible;}),frag:[],gone:[],props:[],cut:cut,list:list,links:[]},sh=dmgShared();
+        var bare=V2._tornMetal||(V2._tornMetal=new THREE.MeshStandardMaterial({color:0x3b3e39,roughness:.6,metalness:.25,side:THREE.DoubleSide}));
+        var props=[];holder.children.forEach(function(o){if(o.name==='B-24J rotating propeller')props.push(o);});props.sort(function(a,b){return a.position.z-b.position.z;});
+        /* mesh frame -> plane frame */
+        var rel=new THREE.Matrix4(),q=src[0];rel.copy(q.matrix);for(var o=q.parent;o&&o!==p;o=o.parent)rel.premultiply(o.matrix);
+        var nk=list.length;
+        src.forEach(function(m,i){m.visible=false;var g=cut.meshes[i][nk];if(!g||!brk.was[i])return;var f=new THREE.Mesh(g,m.material);f.userData.fragment=true;f.position.copy(m.position);f.quaternion.copy(m.quaternion);f.scale.copy(m.scale);m.parent.add(f);brk.frag.push(f);brk.links.push([f,m]);});
+        list.forEach(function(c,k){
+          if(cut.stay[k]){var t=new THREE.Mesh(cut.stay[k],bare);t.userData.fragment=true;src[0].parent.add(t);brk.frag.push(t);}
+          var gone=new THREE.Group(),inner=new THREE.Group();gone.name='km-torn-'+c.kind;gone.add(inner);
+          var pv=new THREE.Vector3().fromArray(cut.cuts[k].pivot).applyMatrix4(rel);inner.position.copy(pv).negate();gone.userData.pivot=pv;
+          function add(g,mat,link){if(!g)return;var f=new THREE.Mesh(g,mat);f.matrixAutoUpdate=false;f.matrix.copy(rel);f.userData.fragment=true;inner.add(f);if(link)brk.links.push([f,link]);}
+          src.forEach(function(m,i){if(brk.was[i])add(cut.meshes[i][k],m.material,m);});add(cut.go[k],bare);
+          (cut.cuts[k].props||[]).forEach(function(pi){var pr=props[pi];if(!pr)return;pr.userData.tornOff=true;brk.props.push(pr);var pc=pr.clone();pc.traverse(function(o){if(o.userData)o.userData={};});inner.add(pc);});
+          var root=new THREE.Vector3().fromArray(cut.root[k]).applyMatrix4(rel);gone.userData.root=root;
+          if(!cut.cuts[k].small){
+            var fl=new THREE.Group();inner.add(fl);dmgFlame(fl,sh,root,1.7,'fire');gone.userData.fire=fl;
+            var fm=new THREE.Group();fm.userData.fragment=true;fm.userData.inspectionInterior=true;p.add(fm);dmgFlame(fm,sh,root,1.9,'fire');brk.frag.push(fm);brk.fire=(brk.fire||[]).concat([fm]);
+          }
+          p.parent.add(gone);brk.gone.push(gone);
+        });
+      }
+    }
+  }
+  var b=u.brk;if(!b)return;
+  b.links.forEach(function(l){if(l[0].material!==l[1].material)l[0].material=l[1].material;if(l[0].material.side!==THREE.DoubleSide&&!/marking|insignia/.test(l[0].material.name||'')){var dm=l[1].material;if(u.dmgSkin&&u.dmgSkin.indexOf(dm)>=0)dm.side=THREE.DoubleSide;}});
+  b.props.forEach(function(o){o.visible=false;});
+  var now=KM._playbackSeconds||0,len=33*(u.mapGeometryScale||p.scale.x),simT=KM._simSeconds||0;
+  b.gone.forEach(function(g,k){
+    var c=b.list[k],t=Math.max(0,now-KMMissionTimeline.playbackAtBattleCue(c.cue)),d=B.drift(b.cut.cuts[k],t,b.cut.cuts[k].small);
+    g.visible=p.visible;if(!p.visible)return;
+    var head=new THREE.Vector3(1,0,0).applyQuaternion(p.quaternion);head.y=0;if(head.lengthSq()<1e-6)head.set(1,0,0);head.normalize();
+    if(!g.userData.head||t<.05){g.userData.head=head.clone();g.userData.quat=p.quaternion.clone();}
+    head=g.userData.head;var side=new THREE.Vector3(-head.z,0,head.x);
+    g.scale.copy(p.scale);
+    var start=g.userData.pivot.clone().multiply(p.scale).applyQuaternion(t<.05?p.quaternion:g.userData.quat);
+    g.position.copy(p.position).add(start).addScaledVector(head,d.away[0]*len).addScaledVector(side,d.away[2]*len);g.position.y+=d.away[1]*len;
+    var floor=V2.groundAt?V2.groundAt(g.position.x,g.position.z):null;if(Number.isFinite(floor)&&g.position.y<floor)g.position.y=floor;
+    g.quaternion.copy(g.userData.quat).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(d.turn[0],d.turn[1],d.turn[2])));
+    if(KM._playing&&!b.cut.cuts[k].small&&(V2._frame+k)%3===0&&KM._smoke&&t<14){var w=g.userData.root.clone().sub(g.userData.pivot).multiply(p.scale).applyQuaternion(g.quaternion).add(g.position);emitPool(KM._smoke,w.x,w.y,w.z);}
+  });
+  (b.fire||[]).concat(b.gone.map(function(g){return g.userData.fire;}).filter(Boolean)).forEach(function(fg){fg.children.forEach(function(o){var f=o.userData.flame;if(!f)return;var k=1+.22*Math.sin(simT*17+f.phase)+.12*Math.sin(simT*31+f.phase*2);o.scale.set(f.base*k,f.base*k*(f.kind==='core'?1:1.35),1);});});
+}
 V2.updateDamage=function(p,cue){
   var D=window.KasselAircraftDamage,VX=window.KasselDamageVisuals,pd=p.userData&&p.userData.planeData;
   if(!D||!pd||!V2.templates||!V2.templates.b24lo)return;
   dmgFit(p,pd,D);
   var u=p.userData;
   if(!u.dmgEvents)u.dmgEvents=D.schedule(pd.pilot,pd.fate,pd.fateTime);
+  try{dmgBreakup(p,pd,cue);}catch(e){if((V2._frame&255)===0)console.error('KM v2 break-up',e);}
   if(!u.dmgEvents.length&&!u.dmgOpen){
     /* nothing to show (e.g. scrubbed back before the bailouts): take down what was drawn */
     if(u.dmgGroup&&u.dmgGroup.parent){u.dmgGroup.parent.remove(u.dmgGroup);u.dmgGroup=null;u.dmgSig=null;}
@@ -7120,7 +7183,7 @@ V2.updateDamage=function(p,cue){
   }
   (u.dmgProps||[]).forEach(function(prop,i){
     var e=st.engines[i];if(!e)return;
-    prop.visible=!e.missing;
+    prop.visible=!e.missing&&!prop.userData.tornOff;
     prop.traverse(function(o){
       if(!o.userData||!o.userData.isProp)return;
       o.userData.damageMode=e.feathered?'feathered':(e.dead||e.windmill)?'windmill':null;
@@ -8193,6 +8256,8 @@ function sunPalette(){
   };
   return SUN_PAL;
 }
+/* the clock in minutes, from the same marks that drive the HUD */
+function sunClock(t){var m=/^(\d+):(\d+)/.exec(String(KMMissionTimeline.clockAt(t)));return m?+m[1]*60+ +m[2]:480;}
 function updateSun(scene,missionT){
   var t=Math.min(missionT/0.95,1);
   var e=t*t*(3-2*t);
@@ -8200,6 +8265,14 @@ function updateSun(scene,missionT){
     0.62-(0.18*e),
     0.16+0.40*e,
     -0.30+0.06*e).normalize();
+  /* the real sun for the clock on screen and the longitude flown (sun-1944.js) */
+  if(window.KasselSun){
+    var ev=V2.routeEventGeo,la=ev[0][2],lo=ev[0][1];
+    for(var ri=1;ri<ev.length;ri++)if(missionT<=ev[ri][0]||ri===ev.length-1){var ru=Math.max(0,Math.min(1,(missionT-ev[ri-1][0])/(ev[ri][0]-ev[ri-1][0])));lo=ev[ri-1][1]+(ev[ri][1]-ev[ri-1][1])*ru;la=ev[ri-1][2]+(ev[ri][2]-ev[ri-1][2])*ru;break;}
+    var sd=window.KasselSun.direction(KMMissionTimeline.secondsAt?sunClock(missionT):480,la,lo);
+    dir.set(sd.x,sd.y,sd.z);V2.sunNow={dir:dir.clone(),elevation:sd.elevation,azimuth:sd.azimuth};
+    e=Math.max(0,Math.min(1,(sd.elevation-6)/24));
+  }
   var sm=scene.userData.v2skyMat;
   if(sm){
     sm.uniforms.sunDir.value.copy(dir);
@@ -8505,6 +8578,7 @@ KM._buildAnimation=function(){
         longitude:GEO.xToLon(camera.position.x),anisotropy:renderer.capabilities.getMaxAnisotropy(),
         clouds:(V2._cloudGroups||[]).filter(function(cg){return cg.group.parent===scene;}).map(function(cg){return cg.group;})});
     }
+    dressScene(scene,camera,renderer);
     renderer.render(scene,camera);
   }
   animate();
@@ -8518,6 +8592,26 @@ KM._buildAnimation=function(){
   });
   console.log('KM v2: battle engine running');
 };
+/* sunlight on the followed ship, and trees and farms when it is low */
+function dressScene(scene,camera,renderer){
+  try{
+    var cs=KM._camState,close=cs&&(cs.mode==='chase'||cs.mode==='crew'),p=close?(cs._followPlane||cs.selectedPlane):null;
+    if(!V2._dressPlanes||(V2._frame&31)===0){V2._dressPlanes=[];scene.traverse(function(o){if(o.userData&&o.userData.planeData&&o.children.length)V2._dressPlanes.push(o);});}
+    /* place markers are about 1 km across; keep them map-sized from afar only */
+    scene.children.forEach(function(o){
+      if(!o.userData.geoMarker||!(o.geometry&&o.geometry.type==='SphereGeometry'||o.isSprite&&o.scale.x===o.scale.y))return;
+      if(!o.userData.fullScale)o.userData.fullScale=o.scale.clone();
+      o.scale.copy(o.userData.fullScale).multiplyScalar(Math.max(.03,Math.min(1,camera.position.distanceTo(o.position)/420)));
+    });
+    if(window.KasselSun&&V2.sunNow&&scene.userData.v2sunLight)window.KasselSun.dress(THREE,{scene:scene,renderer:renderer,light:scene.userData.v2sunLight,dir:V2.sunNow.dir,
+      plane:cs&&cs.mode==='chase'?p:null,planes:V2._dressPlanes,sky:V2.SKY_DAY});
+    if(window.KasselGroundCover&&V2.groundAt&&V2.groundTileAt){
+      var mpu=111195*Math.cos(51.4*Math.PI/180)*(GEO.xToLon(1)-GEO.xToLon(0)),d=new THREE.Vector3();camera.getWorldDirection(d);
+      var gy=V2.groundAt(camera.position.x,camera.position.z),h=camera.position.y-(Number.isFinite(gy)?gy:0),reach=Math.min(1.2,Math.max(0,h)/Math.max(.25,-d.y));
+      V2._nearTrees=window.KasselGroundCover.scatter(THREE,scene,{near:h<4&&!!V2.demReady&&cs&&cs.mode!=='crew',x:camera.position.x+d.x*reach,z:camera.position.z+d.z*reach,mpu:mpu,groundAt:V2.groundAt,tileAt:V2.groundTileAt,revision:V2.groundRevision});
+    }
+  }catch(e){if((V2._frame&255)===0)console.error('KM v2 dress',e);}
+}
 /* ───────────── ENCLOSED 3D CREW STATIONS (per B-24J schematics) ─────────────
    Each station sits inside a REAL fuselage enclosure: riveted aluminum
    skin with formers and stringers, and transparency ONLY where the
