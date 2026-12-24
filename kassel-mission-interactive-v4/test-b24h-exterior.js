@@ -29,5 +29,16 @@ for(const [line,p] of roster){const s=M.ship(p);assert(s,'no markings for '+p);a
  const serial=(/serial:'([^']+)'/.exec(line)||[])[1];assert(serial,'no serial for '+p);assert(/^\d{6,7}$/.test(M.tailNumber(serial)),p+' '+serial);assert(!seen.has(serial),'serial used twice '+serial);seen.add(serial);
  if(s.letter){const k=s.code+s.letter+(s.bar?'bar':'');assert(!seen.has(k),'letter used twice '+k);seen.add(k);}}
 assert.equal(M.tailNumber('42-95128'),'295128');
+/* paint finish: photographs first, then aircraft records, then the block each factory stopped painting at */
+const O=n=>M.ship(n).finish,ev={photo:0,record:0,inferred:0};
+for(const n of ['Jones','Elder','Hunter','Golden','Warman','Krivik','Hautman'])assert(O(n)==='olive'&&M.ship(n).evidence==='photo',n+' is in dark paint in its photograph');
+for(const n of ['Baynham','Isom','Hansen','Bruce','Heitz','Sollien'])assert(O(n)==='metal'&&M.ship(n).evidence==='photo',n+' is bare metal in its photograph');
+for(const n of ['Bruland','Chilton','Schaen'])assert(O(n)==='metal'&&M.ship(n).evidence==='record',n+' is recorded as natural metal');
+for(const [line,p] of roster){const s=M.ship(p),serial=/serial:'([^']+)'/.exec(line)[1];assert(/^(photo|record|inferred)$/.test(s.evidence),p+' finish has no evidence class');ev[s.evidence]++;
+ if(s.evidence==='inferred')assert.equal(M.INFERRED[p],serial,p+' serial differs from the roster');
+ if(s.evidence==='inferred')assert.equal(s.finish,M.finishByBuild(serial),p+' '+serial+' does not follow the build rule');}
+assert.deepEqual(ev,{photo:13,record:3,inferred:19});
+assert.equal(M.finishByBuild('42-50961'),'metal');assert.equal(M.finishByBuild('42-110073'),'olive');assert.equal(M.finishByBuild('41-29579'),'olive');assert.equal(M.finishByBuild('43-1'),null);
 assert(/nativeFit:/.test(src),'fit must be frozen: crew, exits and damage are calibrated to it');
-console.log(`PASS formation B-24H: span ${size(ext(skin,0)).toFixed(2)} m, fin ${size(ext(fins,1)).toFixed(2)} m, sweep ${sweep.toFixed(2)} deg, ${tris} triangles; 35 ships marked, ${Object.values(M.SHIPS).filter(s=>!s[1]).length} letters unknown; paint and stencil shapes ESTIMATED`);
+assert.equal(roster.filter(([,p])=>O(p)==='metal').length,26);
+console.log(`PASS formation B-24H: span ${size(ext(skin,0)).toFixed(2)} m, fin ${size(ext(fins,1)).toFixed(2)} m, sweep ${sweep.toFixed(2)} deg, ${tris} triangles; 35 ships marked, ${Object.values(M.SHIPS).filter(s=>!s[1]).length} letters unknown; finish 26 metal / 9 olive (13 photo, 3 record, 19 inferred); paint and stencil shapes ESTIMATED`);

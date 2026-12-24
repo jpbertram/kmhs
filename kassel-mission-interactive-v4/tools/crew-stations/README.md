@@ -66,9 +66,9 @@ Gun Turrets" table:
   San Diego Js carried the Consolidated A-6A/B nose turret instead.
 
 Shapes follow the period turret illustrations JP supplied (Martin cutaway,
-Sperry ball, Consolidated tail diagram and interior photo). Exteriors are olive
-drab to match the mission page's olive-drab aircraft; Liberators delivered
-after March 1944 were natural metal.
+Sperry ball, Consolidated tail diagram and interior photo). Station exteriors
+are olive drab for every ship; the formation aircraft now carry a finish per
+ship (`reference/FINISH.md`), so on the bare-metal ships the two differ.
 
 These are reconstructions, not factory drawings: dimensions, gauge layouts,
 placards and wiring are estimates.

@@ -56,9 +56,11 @@ The actual mission now uses metre-based formation sampling and forward geometric
 | Black tail, white horizontal stripe, black letter | all ships | DOCUMENTED for the group; proportions ESTIMATED | 445th BG tail records, 44-10511 |
 | Squadron codes and aircraft letters | 31 of 35 letters | DOCUMENTED | `reference/NOSE-ART.md`; Elder's N is from b24bestweb and one list gives IS instead of RN |
 | Letters for Reynolds, Jones, Mowat, Fromm | blank stripe | UNKNOWN | Not found |
-| Natural metal: Bruland, Baynham, Schaen | bare metal | DOCUMENTED | Aircraft records |
-| Olive drab over gray on the other 32 | default | ESTIMATED | Later J models were probably natural metal; needs photographs |
-| Lettering style, code position, marking colours on olive ships, circle F on every right wing | drawn | ESTIMATED | Circle F recorded for one natural-metal ship |
+| Paint finish, 13 ships | 7 olive, 6 bare metal | DOCUMENTED | Photographs listed in `reference/FINISH.md`; Warman and Sollien are disputed there |
+| Paint finish: Bruland, Chilton, Schaen | bare metal | DOCUMENTED | American Air Museum aircraft records |
+| Paint finish, other 19 ships | 17 bare metal, 2 olive (Carrow, Seeds) | ESTIMATED | Inferred from production block, `reference/FINISH.md` |
+| Circle F colours | black circle, silver F on metal; white circle, dark blue F on olive | DOCUMENTED for five ships, applied to all | American Air Museum records for 44-10511, 42-95078, 42-95128, 42-95210, 42-94810 |
+| Lettering style, code position, code and serial colours on olive ships | drawn | ESTIMATED | |
 | Nose art | not drawn | - | Names known, artwork not confirmed |
 
 
