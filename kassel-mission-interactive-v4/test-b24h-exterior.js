@@ -19,6 +19,9 @@ near((ext(fins,0)[1]+ -ext(fins,0)[0])/2-.11,13*ft,.06,'fin centre from centreli
 /* leading edge sweep 3 deg 30 min, sampled on the outer panel: this is what the compressed CDN model had lost */
 const edge=x=>{let z=-9;for(const n of ['km-b24h-upper','km-b24h-lower']){const P=pts[n],I=idx[n];for(let i=0;i<I.length;i+=3)for(let k=0;k<3;k++){const a=P[I[i+k]],b=P[I[i+(k+1)%3]];if((a[0]-x)*(b[0]-x)<0){const t=(x-a[0])/(b[0]-a[0]);z=Math.max(z,a[2]+(b[2]-a[2])*t);}}}return z;};
 const sweep=Math.atan((edge(9.8)-edge(15))/5.2)*180/Math.PI;assert(Math.abs(sweep-3.5)<.5,'leading-edge sweep '+sweep.toFixed(2));
+/* cockpit: the roof carries on the fuselage top (photos of 42-95078 and 42-50811, manual section I) and does not stand up as a box */
+const spine=(a,b)=>Math.max(...skin.filter(p=>Math.abs(p[0])<.35&&p[2]>a&&p[2]<b).map(p=>p[1]));
+const nose=ext(skin,2)[1],roof=spine(nose-4.3,nose-2.95),aft=spine(nose-5.2,nose-4.5);assert(roof<=aft+.01,`cockpit roof ${roof.toFixed(3)} m stands above the fuselage top ${aft.toFixed(3)} m`);
 /* engines on the shafts the propellers already use */
 for(const x of [3.38,7.80])for(const s of [-1,1]){const c=skin.filter(p=>Math.abs(p[0]-s*x)<.85&&p[2]>1.9&&Math.abs(p[0])>2.2);near(size(ext(c,0))/2+ext(c,0)[0],s*x,.05,'engine centreline');}
 assert(tris<45000,'35 ships are drawn at once: '+tris+' triangles each');

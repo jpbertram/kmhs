@@ -104,8 +104,8 @@
     "sha256": "c0ddc69c9e0d233ca6a1b35307b8fd0c69edfc756da22bdcfe230c1800da9290"
   },
   "kassel-mission-interactive-v4/PROGRESS.md": {
-    "bytes": 9203,
-    "sha256": "4ec4992d8dd85f8df90f03e6bfbec7592a9f731efeec5f4e278962b86244d6ce"
+    "bytes": 9537,
+    "sha256": "d55a3d1e73f68cbc65d064c649c2bc93a4fb2bf0a3ae246d7c018ba820ecb818"
   },
   "kassel-mission-interactive-v4/README-legacy-mission.md": {
     "bytes": 1413,
@@ -116,8 +116,8 @@
     "sha256": "408dc66154949fe49b88eac92b0957e24dfef07bf1dfe18efea0a45112ce01f7"
   },
   "kassel-mission-interactive-v4/SOURCES.md": {
-    "bytes": 9032,
-    "sha256": "dacdba72984a2cdaa5e97bed3420b051178a8f2682503d52fe0e759c3414b04e"
+    "bytes": 9375,
+    "sha256": "786adc498698f53d3f5a61a2ba366f5c12a2416109f6305cc85039fd2bc6027a"
   },
   "kassel-mission-interactive-v4/STATION-AND-ATTITUDE-ITERATION.md": {
     "bytes": 4011,
@@ -156,8 +156,8 @@
     "sha256": "9e8a4b66de49ce3b42a24f98e112d5f559624621c38610e951b65e67a06fa667"
   },
   "kassel-mission-interactive-v4/aircraft/km-b24h-445th.glb": {
-    "bytes": 1861532,
-    "sha256": "c301f3593b6b1e7873a93ded495127555af98daec21786d0c37b64bdc29d7b40"
+    "bytes": 1896932,
+    "sha256": "db8db10c5f6fc9b2f6eb909c4acc75b7ecb6eb1fd265514892387c28e978a45e"
   },
   "kassel-mission-interactive-v4/aircraft/km-p51-361st.glb": {
     "bytes": 1619120,
@@ -588,8 +588,8 @@
     "sha256": "d51091cc79b84a4368063a091fa6d08c7921f067dc8551d87e49f8107e76c8ac"
   },
   "kassel-mission-interactive-v4/test-b24h-exterior.js": {
-    "bytes": 5092,
-    "sha256": "3caabe742703adb5d5cc5d3e25d699e08937f55c2165f90d5f7d0fa4d20bc4cc"
+    "bytes": 5519,
+    "sha256": "d018e64441e3837b08408646a0188ba25fcd35f3cdadc6d8a811c3c8121d6821"
   },
   "kassel-mission-interactive-v4/test-bailout-exits.js": {
     "bytes": 2747,

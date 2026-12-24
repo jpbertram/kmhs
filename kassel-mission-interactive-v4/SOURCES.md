@@ -51,6 +51,7 @@ The actual mission now uses metre-based formation sampling and forward geometric
 | Item | Value | Label | Source |
 |---|---|---|---|
 | Span, fin height, engine spacing, leading-edge sweep | 110 ft, 12 ft, 11 ft 1 in and 25 ft 7 in, 3 deg 30 min | DOCUMENTED | AN 01-5E-2, Museum of Flight node 30802; checked by `test-b24h-exterior.js` |
+| Cockpit canopy: five windscreen panes, hinged corner vents, upper row, long side window with divider, roof panes, roof flush with fuselage | arrangement | DOCUMENTED; pane sizes ESTIMATED from drawings and photographs | AN 01-5E-2 three-view, AN 01-5EC-1 figure 3; American Air Museum photographs of 42-95078, 42-94810, 42-50811, 44-10511 |
 | Skin between measured stations, turret outlines | drawn | ESTIMATED | Not museum-grade |
 | Previous model | replaced | DERIVED | `km-b24-olive.glb` carried "Diamond Lil" art, a glass nose and another group's tail; its outer leading edges were lost in compression |
 | Black tail, white horizontal stripe, black letter | all ships | DOCUMENTED for the group; proportions ESTIMATED | 445th BG tail records, 44-10511 |
