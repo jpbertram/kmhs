@@ -104,8 +104,8 @@
     "sha256": "c0ddc69c9e0d233ca6a1b35307b8fd0c69edfc756da22bdcfe230c1800da9290"
   },
   "kassel-mission-interactive-v4/PROGRESS.md": {
-    "bytes": 9537,
-    "sha256": "d55a3d1e73f68cbc65d064c649c2bc93a4fb2bf0a3ae246d7c018ba820ecb818"
+    "bytes": 9762,
+    "sha256": "cd0d1622503c01ed68d436704bdae833f0f42350d9835e5f82592a590579ad1b"
   },
   "kassel-mission-interactive-v4/README-legacy-mission.md": {
     "bytes": 1413,
@@ -116,8 +116,8 @@
     "sha256": "408dc66154949fe49b88eac92b0957e24dfef07bf1dfe18efea0a45112ce01f7"
   },
   "kassel-mission-interactive-v4/SOURCES.md": {
-    "bytes": 9375,
-    "sha256": "786adc498698f53d3f5a61a2ba366f5c12a2416109f6305cc85039fd2bc6027a"
+    "bytes": 10058,
+    "sha256": "d8034afb4c34ef6dbdcd3e83ee8da26bff0b668df7eb5df0c823241accdc5877"
   },
   "kassel-mission-interactive-v4/STATION-AND-ATTITUDE-ITERATION.md": {
     "bytes": 4011,
@@ -156,8 +156,8 @@
     "sha256": "9e8a4b66de49ce3b42a24f98e112d5f559624621c38610e951b65e67a06fa667"
   },
   "kassel-mission-interactive-v4/aircraft/km-b24h-445th.glb": {
-    "bytes": 1896932,
-    "sha256": "db8db10c5f6fc9b2f6eb909c4acc75b7ecb6eb1fd265514892387c28e978a45e"
+    "bytes": 1876380,
+    "sha256": "622293adf0f1a04f6558c8b8dc4aa167de16ba74901c815ae90467f1f25da14e"
   },
   "kassel-mission-interactive-v4/aircraft/km-p51-361st.glb": {
     "bytes": 1619120,
@@ -220,8 +220,8 @@
     "sha256": "e8a49cf0ec1987ba7dbb376a7fd39b54686727ce6751c2ff551a0be1b3b5f423"
   },
   "kassel-mission-interactive-v4/b24h-markings.js": {
-    "bytes": 6407,
-    "sha256": "90352a5feedb0631a70fae9c243dd36327d231b2c20a12f31574da37f9fb80bf"
+    "bytes": 6727,
+    "sha256": "f1a6d423166c73da1c42ed0080b5fe973e6503b92e28e7ed7bc04b8102067b81"
   },
   "kassel-mission-interactive-v4/b24j-interior-olive.obj": {
     "bytes": 24802899,
@@ -376,8 +376,8 @@
     "sha256": "2cc4d9d42473e2243c3d2cf9e6b66ec778fd1fa0fa60ed81b2c9f57434133802"
   },
   "kassel-mission-interactive-v4/mission-reconstruction.html": {
-    "bytes": 344869,
-    "sha256": "87aca59673de257fd0de13524b0cfc475ea17bc77d647ad319f760801f7076f8"
+    "bytes": 344868,
+    "sha256": "d0c007d61d82c6b33bf798e751af50304f2d4ac674bd02640ef4b98779f21ee6"
   },
   "kassel-mission-interactive-v4/mission-timeline.js": {
     "bytes": 7303,
@@ -564,8 +564,8 @@
     "sha256": "b4a2c8e4256ce89951ef982c73dbedd8d507f2119626e62a38c6c2bc233937f0"
   },
   "kassel-mission-interactive-v4/sun-1944.js": {
-    "bytes": 5066,
-    "sha256": "695c4e44a11f8b26bceb3b848b190f76384ee84498cc8abfe6cc5b8e0f59d18e"
+    "bytes": 5113,
+    "sha256": "17e231ba5bd2a99d85f924d056d757fd6f84461a83d996cb8d555f8efd946872"
   },
   "kassel-mission-interactive-v4/supplied-interior-review.html": {
     "bytes": 2148,
@@ -588,8 +588,8 @@
     "sha256": "d51091cc79b84a4368063a091fa6d08c7921f067dc8551d87e49f8107e76c8ac"
   },
   "kassel-mission-interactive-v4/test-b24h-exterior.js": {
-    "bytes": 5805,
-    "sha256": "e22585c79400999c01690c994d5292b4d01939e923f9fcf801660c9b6f573ed3"
+    "bytes": 6596,
+    "sha256": "212bc764272531c044ae5b31be0160070d265befe42864646b99fa8f33f14eea"
   },
   "kassel-mission-interactive-v4/test-bailout-exits.js": {
     "bytes": 2747,
@@ -723,9 +723,17 @@
     "bytes": 954,
     "sha256": "cc22a951e14464b3a9da33679440f5766c5693ae4c70ae672f8b6dc42e28673e"
   },
+  "kassel-mission-interactive-v4/tools/b24h-exterior/__pycache__/nose.cpython-313.pyc": {
+    "bytes": 19649,
+    "sha256": "1a02633bba45e7c56a47ac6440ccdca420fd8f71b99e1b244b1389fe0bdb8363"
+  },
   "kassel-mission-interactive-v4/tools/b24h-exterior/build.py": {
-    "bytes": 16983,
-    "sha256": "092893cf84fda02f032812884e1f2f0583b0e728c2d704e18a9f6e4d6adeabc7"
+    "bytes": 18215,
+    "sha256": "e275887c32f8960481f8f44efe3edcf5cfa71bb217f83875e77805028be4dd6e"
+  },
+  "kassel-mission-interactive-v4/tools/b24h-exterior/nose.py": {
+    "bytes": 7884,
+    "sha256": "352c0f7e7ba01e81ed010aa3ccdf3cb60621bc4d81fb717326df50734e51144a"
   },
   "kassel-mission-interactive-v4/tools/cockpit-live/extract-gauges.mjs": {
     "bytes": 4584,

@@ -23,6 +23,11 @@ const sweep=Math.atan((edge(9.8)-edge(15))/5.2)*180/Math.PI;assert(Math.abs(swee
 /* cockpit: the roof carries on the fuselage top (photos of 42-95078 and 42-50811, manual section I) and does not stand up as a box */
 const spine=(a,b)=>Math.max(...skin.filter(p=>Math.abs(p[0])<.35&&p[2]>a&&p[2]<b).map(p=>p[1]));
 const nose=ext(skin,2)[1],roof=spine(nose-4.3,nose-2.95),aft=spine(nose-5.2,nose-4.5);assert(roof<=aft+.01,`cockpit roof ${roof.toFixed(3)} m stands above the fuselage top ${aft.toFixed(3)} m`);
+/* nose: a deep chin with the bombardier's window under it runs on below the turret, ahead of the collar at z 7.11 (AN 01-5E-2 side view; photos of 42-50811, 42-94810, 42-95078) */
+const chin=skin.filter(p=>p[2]>7.2&&p[2]<7.4);assert(Math.min(...chin.map(p=>p[1]))<-1.45,'no chin under the nose turret');
+const ledge=skin.filter(p=>p[2]>7.2&&p[2]<7.7&&p[1]>-.88&&p[1]<-.84);assert(ledge.some(p=>Math.abs(p[0])>.5),'no ledge under the nose turret');
+assert(pts['km-b24h-glass'].some(p=>p[2]>7.2&&p[2]<7.8&&p[1]<-1.35),'no bombardier window under the chin');
+const bulge=pts['km-b24h-navbulge'];assert(bulge,'no bulged navigator window');near((ext(bulge,2)[0]+ext(bulge,2)[1])/2,6.15,.08,'navigator window station');
 /* engines on the shafts the propellers already use */
 for(const x of [3.38,7.80])for(const s of [-1,1]){const c=skin.filter(p=>Math.abs(p[0]-s*x)<.85&&p[2]>1.9&&Math.abs(p[0])>2.2);near(size(ext(c,0))/2+ext(c,0)[0],s*x,.05,'engine centreline');}
 assert(tris<45000,'35 ships are drawn at once: '+tris+' triangles each');
@@ -32,6 +37,7 @@ assert.equal(roster.length,35);const seen=new Set();
 for(const [line,p] of roster){const s=M.ship(p);assert(s,'no markings for '+p);assert(/^(IS|MK|WV|RN)$/.test(s.code),p);
  const serial=(/serial:'([^']+)'/.exec(line)||[])[1];assert(serial,'no serial for '+p);assert(/^\d{6,7}$/.test(M.tailNumber(serial)),p+' '+serial);assert(!seen.has(serial),'serial used twice '+serial);seen.add(serial);
  if(s.letter){const k=s.code+s.letter+(s.bar?'bar':'');assert(!seen.has(k),'letter used twice '+k);seen.add(k);}}
+assert.equal(M.bulged('B-24H'),true);assert.equal(M.bulged('B-24J'),false);
 assert.equal(M.tailNumber('42-95128'),'295128');
 /* paint finish: photographs first, then aircraft records, then the block each factory stopped painting at */
 const O=n=>M.ship(n).finish,ev={photo:0,record:0,inferred:0};

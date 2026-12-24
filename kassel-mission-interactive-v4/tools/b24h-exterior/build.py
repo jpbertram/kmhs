@@ -16,7 +16,7 @@ import numpy as np, meshoptimizer as mo
 from PIL import Image,ImageDraw,ImageFilter
 SRC,OUT=sys.argv[1:3]
 S=48/1000.; DY,DZ=-.56,.73
-KEEP=re.compile(r'^(port|starboard)_(fore|aft|wing_inner|wing_outer|fin|rudder|flap|aileron|elevator|pitot|leg|wheel|door_fore|door_aft|waist_gun|(in|out)board_(nacelle|cowl|engine|turbo))$|^(wing_centre|tailplane|canopy|nose_cap|(nose|top|tail)_turret(_frame)?|astrodome|loop|tail_skid|ball_turret)$')
+KEEP=re.compile(r'^(port|starboard)_(fore|aft|wing_inner|wing_outer|fin|rudder|flap|aileron|elevator|leg|wheel|door_fore|door_aft|waist_gun|(in|out)board_(nacelle|cowl|engine|turbo))$|^(wing_centre|tailplane|canopy|(top|tail)_turret(_frame)?|astrodome|loop|tail_skid|ball_turret)$')
 CLS={'#5a5b3d':'upper','#8d9396':'lower','#a9c7cf':'glass','#b9bdbd':'inside','#7e8386':'metal','#2b2c2c':'dark','#8a7448':'dark','#6b5344':'rust'}
 j=json.load(open(SRC)); parts=[]; ball=None
 for b in j['bodies']:
@@ -38,7 +38,7 @@ for b in j['bodies']:
 def tri_n(p,f):
     n=np.cross(p[f[:,1]]-p[f[:,0]],p[f[:,2]]-p[f[:,0]]);l=np.linalg.norm(n,axis=1);return n/np.maximum(l,1e-12)[:,None],l/2
 ERR={'cowl':.007,'nacelle':.008,'wheel':.02,'turret':.007,'loop':.006,'astrodome':.012,'engine':.03,'turbo':.03,'pitot':.02,'skid':.02,'fin':.005,'rudder':.005}
-out={k:[] for k in('upper','lower','glass','inside','metal','dark','rust')}; n0=0
+out={k:[] for k in('upper','lower','glass','inside','metal','dark','rust','navbulge')}; n0=0
 for n,p,f,c in parts:
     n0+=len(f)
     fn,_=tri_n(p,f)
@@ -58,11 +58,11 @@ for n,p,f,c in parts:
         m=mo.simplify(d,I,P32,target_index_count=3,target_error=e,options=mo.SIMPLIFY_ERROR_ABSOLUTE|mo.SIMPLIFY_PRUNE|(mo.SIMPLIFY_LOCK_BORDER if len(set(cc))>1 and not hull else 0))
         out[k].append((n,P,d[:m].reshape(-1,3).astype(int)))
 
-# glazing: a dark shell just inside the cockpit canopy and the bombardier's window frame
+# glazing: a dark shell just inside the cockpit canopy 
 from scipy.spatial import ConvexHull
 for n,p,f,c in parts:
-    if n in('canopy','nose_cap'):
-        q=p.mean(0)+(p-p.mean(0))*np.array([.972,.972,.985] if n=='canopy' else [.93,.93,.95]);h=ConvexHull(q);F=h.simplices.copy();nn=np.cross(q[F[:,1]]-q[F[:,0]],q[F[:,2]]-q[F[:,0]]);w=(nn*h.equations[:,:3]).sum(1)<0;F[w]=F[w][:,::-1]
+    if n=='canopy':
+        q=p.mean(0)+(p-p.mean(0))*np.array([.972,.972,.985]);h=ConvexHull(q);F=h.simplices.copy();nn=np.cross(q[F[:,1]]-q[F[:,0]],q[F[:,2]]-q[F[:,0]]);w=(nn*h.equations[:,:3]).sum(1)<0;F[w]=F[w][:,::-1]
         P32=np.ascontiguousarray(q,dtype=np.float32);I=np.ascontiguousarray(F.ravel(),dtype=np.uint32);d=np.zeros_like(I);m=mo.simplify(d,I,P32,target_index_count=3,target_error=.006,options=mo.SIMPLIFY_ERROR_ABSOLUTE);out['glass'].append((n,q,d[:m].reshape(-1,3).astype(int)))
 def cut(poly,ax,lim,sg):
     r=[]
@@ -71,6 +71,37 @@ def cut(poly,ax,lim,sg):
         if da>=0: r.append(a)
         if da*db<0: r.append(a+(b-a)*(da/(da-db)))
     return r
+# the nose forward of display station -96 is built here from photographs (nose.py)
+import nose
+ZC=-nose.CUT*S+DZ
+for k in out:
+    for i,(n,P,F) in enumerate(out[k]):
+        if not re.match('(port|starboard)_fore$',n): continue
+        T=[]
+        for t in P[F]:
+            q=cut(list(t),2,ZC,1)
+            T+=[(q[0],q[a],q[a+1]) for a in range(1,len(q)-1)]
+        out[k][i]=(n,np.array(T).reshape(-1,3),np.arange(3*len(T)).reshape(-1,3))
+for k,l in nose.build().items(): out[k]+=l
+# one straight paint line under the nose, from the tip back to the nose wheel doors
+ZP=nose.PAINT*S+DY;ZB=-nose.PAINT_AFT*S+DZ;U=[]
+def clipped(T,*pl):
+    r=[]
+    for t in T:
+        q=list(t)
+        for ax,l,sg in pl:
+            q=cut(q,ax,l,sg)
+            if len(q)<3: break
+        r+=[(q[0],q[a],q[a+1]) for a in range(1,len(q)-1)]
+    return np.array(r).reshape(-1,3)
+for k in('upper','lower'):
+    for n,P,F in out[k]:
+        if not re.match('(port|starboard)_fore$',n): U.append((k,n,P,F));continue
+        T=P[F]
+        for kk,pl in((k,[(2,ZB,1)]),('upper',[(2,ZB,-1),(1,ZP,-1)]),('lower',[(2,ZB,-1),(1,ZP,1)])):
+            V=clipped(T,*pl)
+            if len(V): U.append((kk,n,V,np.arange(len(V)).reshape(-1,3)))
+for k in('upper','lower'): out[k]=[(n,P,F) for q,n,P,F in U if q==k]
 skin=[(n,P[F]) for k in('upper','lower') for n,P,F in out[k]]
 def decal(names,axes,rect,facing,uvrect,flip,lift=.012):
     """Copy the skin inside rect (projected on axes) as a lifted, UV-mapped sheet."""
@@ -212,7 +243,7 @@ def tex(I,fmt,**k):
     b=io.BytesIO();I.save(b,fmt,**k);g['images'].append({'bufferView':bv(b.getvalue()),'mimeType':'image/'+fmt.lower()});g['textures'].append({'sampler':0,'source':len(g['images'])-1});return len(g['textures'])-1
 lin=lambda h:[((c/255+.055)/1.055)**2.4 if c/255>.04045 else c/255/12.92 for c in bytes.fromhex(h)]+[1]
 tp=tex(im.convert('RGB'),'JPEG',quality=88);ts=tex(starbar(),'PNG')
-MAT={'upper':('4f5236',.05,.82,tp),'lower':('8a9094',.05,.8,tp),'glass':('1e2b30',.35,.16,None),'inside':('23281a',.0,.95,None),'metal':('5d6164',.45,.55,None),'dark':('17181a',.05,.9,None),'rust':('4a3a2e',.35,.75,None),'marking':('ffffff',0,.85,None),'insignia':('ffffff',0,.85,ts)}
+MAT={'upper':('4f5236',.05,.82,tp),'lower':('8a9094',.05,.8,tp),'glass':('1e2b30',.35,.16,None),'navbulge':('1e2b30',.35,.16,None),'inside':('23281a',.0,.95,None),'metal':('5d6164',.45,.55,None),'dark':('17181a',.05,.9,None),'rust':('4a3a2e',.35,.75,None),'marking':('ffffff',0,.85,None),'insignia':('ffffff',0,.85,ts)}
 tot=0
 def mesh(name,A,I):
     global tot

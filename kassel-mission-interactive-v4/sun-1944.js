@@ -42,19 +42,19 @@
   try{var p=new T.PMREMGenerator(renderer),rt=p.fromEquirectangular(t);if(env&&env.kmTarget)env.kmTarget.dispose();env=rt.texture;env.kmTarget=rt;p.dispose();}catch(e){env=null;if(root.console)console.warn('KM: reflections unavailable',e);}
   t.dispose();return env;
  }
- var METAL={'km-b24h-upper':1,'km-b24h-lower':1,'km-b24h-glass':1,'km-b24h-metal':1,'km-b24h-marking':1,'km-b24h-insignia':1};
+ var METAL={'km-b24h-upper':1,'km-b24h-lower':1,'km-b24h-glass':1,'km-b24h-navbulge':1,'km-b24h-metal':1,'km-b24h-marking':1,'km-b24h-insignia':1};
  var lit=null;
  /* called once a frame: plane is the ship being followed, or null */
  function dress(T,o){
   var L=o.light,r=o.renderer,p=o.plane,e=reflections(T,r,o.dir,o.sky);
   o.planes.forEach(function(q){q.traverse(function(m){
    var a=m.isMesh&&m.material;if(!a||!METAL[a.name]||a.envMap===e)return;
-   a.envMap=e;a.envMapIntensity=a.name==='km-b24h-glass'?1.1:.62;a.needsUpdate=true;});});
+   a.envMap=e;a.envMapIntensity=/^km-b24h-(glass|navbulge)$/.test(a.name)?1.1:.62;a.needsUpdate=true;});});
   if(lit&&lit!==p){lit.traverse(function(m){if(m.isMesh)m.castShadow=m.receiveShadow=false;});lit=null;}
   if(!p||!p.visible){if(L.castShadow){L.castShadow=false;}return;}
   if(!r.shadowMap.enabled){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;o.scene.traverse(function(m){if(m.material)[].concat(m.material).forEach(function(a){a.needsUpdate=true;});});}
   p.updateMatrixWorld(true);
-  p.traverse(function(m){if(!m.isMesh||!m.material)return;var a=[].concat(m.material)[0],n=a.name||'',ok=/^km-b24h-(upper|lower|metal|dark|rust|glass)$/.test(n);m.castShadow=ok;m.receiveShadow=ok||/^km-b24h-(marking|insignia)$/.test(n);});
+  p.traverse(function(m){if(!m.isMesh||!m.material)return;var a=[].concat(m.material)[0],n=a.name||'',ok=/^km-b24h-(upper|lower|metal|dark|rust|glass|navbulge)$/.test(n);m.castShadow=ok;m.receiveShadow=ok||/^km-b24h-(marking|insignia)$/.test(n);});
   lit=p;
   var c=p.getWorldPosition(new T.Vector3()),R=17.5*1.65*p.scale.x*1.04,S=L.shadow,C=S.camera;
   if(!L.castShadow){L.castShadow=true;S.mapSize.set(2048,2048);}

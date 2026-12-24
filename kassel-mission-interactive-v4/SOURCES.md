@@ -77,3 +77,7 @@ The actual mission now uses metre-based formation sampling and forward geometric
 | Tail lost: Chilton, Carrow, Brent, Walther, Bolin; both wings: Seeds; left wing tip: Hansen; right rudder: French | cut from the ship's own skin | DOCUMENTED part, ESTIMATED tear line | Crew accounts, `aircraft-damage-data.js` |
 | Other parts lost by Bolin, Potts, Bruce, Hansen | drawn | INFERRED | Accounts say the ship exploded, not which parts went |
 | How torn parts fly, and exactly when | drawn | ESTIMATED | |
+
+## Formation B-24 nose (outside M1 scope, at JP's request, 2026-12-23)
+
+`tools/b24h-exterior/nose.py` builds the nose forward of display station -96: turret cover, ledge, deep chin, slanted bombardier's window, pitot masts and the navigator's side window. Read from the AN 01-5E-2 side views and photographs of 42-50811, 42-94810, 42-95078 and 41-29579. Every offset is ESTIMATED to about 5 cm. The blown-out navigator's window is shown on ships typed B-24H and a flat one on the J; only the four photographed ships are confirmed, the rest are ESTIMATED from type. The turret is a plain cover with plain rods. The top, tail and ball turrets have not been compared with photographs.

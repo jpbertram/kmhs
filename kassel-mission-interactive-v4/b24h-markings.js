@@ -80,11 +80,15 @@
   var k=metals.get(m);if(k)return k;
   k=m.clone();k.name=m.name;k.color=new THREE.Color(0x878c8f).convertSRGBToLinear();k.metalness=.35;k.roughness=.6;metals.set(m,k);return k;
  }
+/* navigator's side window: blown outward on the H ships photographed (41-29579, 42-94810, 42-95078),
+  * flat on the J (42-50811). ESTIMATED from the type for every other ship. */
+ function bulged(type){return /B-24H/.test(type||'');}
  function dress(THREE,holder,pd){
   var s=ship(pd&&pd.pilot),n=0;if(!s)return 0;
   holder.traverse(function(o){
    if(!o.isMesh||!o.material||!/^km-b24h-/.test(o.material.name||''))return;
    var name=o.material.name;
+   if(name==='km-b24h-navbulge'){o.visible=bulged(pd.acType);return;}
    if(name==='km-b24h-marking'){
     var cv=root.document.createElement('canvas');cv.width=cv.height=512;paint(cv.getContext('2d'),s,pd.serial);
     var tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.flipY=false;tx.anisotropy=4;
@@ -93,6 +97,6 @@
   });
   return n;
  }
- root.KasselB24Markings={SHIPS:SHIPS,RECT:RECT,ship:ship,finishByBuild:finishByBuild,INFERRED:INFERRED,tailNumber:tailNumber,paint:paint,dress:dress};
+ root.KasselB24Markings={SHIPS:SHIPS,RECT:RECT,ship:ship,finishByBuild:finishByBuild,INFERRED:INFERRED,tailNumber:tailNumber,paint:paint,bulged:bulged,dress:dress};
  if(typeof module!=='undefined')module.exports=root.KasselB24Markings;
 })(typeof window!=='undefined'?window:globalThis);
