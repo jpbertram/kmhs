@@ -21,7 +21,9 @@ for(const name of scripts){
 const textures=[
   'elevation-7-60-38.png',
   'cabin-enamel-tone.jpg','cabin-enamel-roughness.jpg','cabin-enamel-normal.jpg',
-  'cabin-cloth-tone.jpg','cabin-cloth-roughness.jpg','cabin-cloth-normal.jpg'
+  'cabin-cloth-tone.jpg','cabin-cloth-roughness.jpg','cabin-cloth-normal.jpg',
+  // Sentinel-2 cloudless ground pictures (CC BY 4.0, credit shown in the sim).
+  'ground-base.jpg','ground-base-england.jpg','ground-battle.jpg','ground-route.jpg','ground-water.png'
 ];
 // Crew-compartment models loaded by crew-compartments.js from the page's folder.
 // The six approved crew-station sections, listed in their own manifest.
@@ -32,7 +34,7 @@ for(const s of sections.sections){if(!/^[\w-]+\.glb$/.test(s.file))throw Error('
 fs.copyFileSync(path.join(project,'vendor','MESHOPTIMIZER-LICENSE.md'),path.join(output,'vendor','MESHOPTIMIZER-LICENSE.md'));
 // Bundled CC-BY aircraft model (credit shown in the sim and in aircraft/CREDITS.md).
 fs.mkdirSync(path.join(output,'aircraft'));
-for(const name of ['km-p51-361st.glb','CREDITS.md'])fs.copyFileSync(path.join(project,'aircraft',name),path.join(output,'aircraft',name));
+for(const name of ['km-p51-361st.glb','km-b24h-445th.glb','CREDITS.md'])fs.copyFileSync(path.join(project,'aircraft',name),path.join(output,'aircraft',name));
 fs.mkdirSync(path.join(output,'textures'));
 for(const name of textures)fs.copyFileSync(path.join(project,'textures',name),path.join(output,'textures',name));
 const config={esriApiKey:process.env.KM_ESRI_BROWSER_KEY?.trim()||''};

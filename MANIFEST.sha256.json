@@ -36,8 +36,8 @@
     "sha256": "59bc0c1cde2445708a7b4cbb207c64d91abe3928848ea2e16da77d1ac93d7a64"
   },
   "build-simulator.cjs": {
-    "bytes": 2937,
-    "sha256": "69590dfd67cd9ff6689fb29b53173234934086b8d4cf121c791e776396b7ef0e"
+    "bytes": 3142,
+    "sha256": "f8be28413355466ada0810de2c49138ad45018e17c46cf3c4f2bf24717537a42"
   },
   "check-package.cjs": {
     "bytes": 1652,
@@ -588,8 +588,8 @@
     "sha256": "d51091cc79b84a4368063a091fa6d08c7921f067dc8551d87e49f8107e76c8ac"
   },
   "kassel-mission-interactive-v4/test-b24h-exterior.js": {
-    "bytes": 5519,
-    "sha256": "d018e64441e3837b08408646a0188ba25fcd35f3cdadc6d8a811c3c8121d6821"
+    "bytes": 5805,
+    "sha256": "e22585c79400999c01690c994d5292b4d01939e923f9fcf801660c9b6f573ed3"
   },
   "kassel-mission-interactive-v4/test-bailout-exits.js": {
     "bytes": 2747,

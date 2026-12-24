@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const at=f=>path.join(__dirname,f),src=fs.readFileSync(at('km3d-v3.js'),'utf8');
 const url=/b24lo:'([^']+)'/.exec(src)[1];
 assert.equal(url,'aircraft/km-b24h-445th.glb','formation bomber must be the bundled 445th B-24H');
+const release=fs.readFileSync(at('../build-simulator.cjs'),'utf8');for(const f of [path.basename(url),'ground-base.jpg','ground-base-england.jpg','ground-battle.jpg','ground-route.jpg','ground-water.png'])assert(release.includes("'"+f+"'"),f+' is missing from the packaged simulator');
 const d=fs.readFileSync(at(url)),jl=d.readUInt32LE(12),g=JSON.parse(d.toString('utf8',20,20+jl)),bin=d.subarray(28+jl);
 const pts={},idx={};let tris=0;
 for(const m of g.meshes){const p=m.primitives[0],a=g.accessors[p.attributes.POSITION],v=g.bufferViews[a.bufferView],L=[];
